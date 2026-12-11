@@ -1,0 +1,2413 @@
+
+\documentclass[fleqn,12pt,a4paper,oneside]{report}
+\usepackage[utf8]{inputenc} %specify the character encoding for the document.
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{times}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage[font=footnotesize, labelfont=bf]{caption}
+\usepackage[nottoc]{tocbibind}
+\usepackage{float} % For [H] placement
+\usepackage{pythonhighlight}
+\usepackage{listings}
+\usepackage[titletoc]{appendix}
+\usepackage{subcaption}
+\usepackage[left = 1.2in, right = 1in, top = 1in, bottom = 1in]{geometry}
+\linespread{1.5}
+\usepackage{times}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning}
+\usetikzlibrary{mindmap,trees}
+\usetikzlibrary{shapes.geometric, arrows.meta}
+\usepackage{longtable}%multipage table
+\setlength{\parindent}{0pt}% Remove paragraph indentation
+\setlength{\parskip}{0.1in}%Paragraph spaceing
+\usepackage{verbatim}  % add this in your preamble
+\usepackage{booktabs} % provides \toprule, \midrule, \bottomrule
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{pdfpages}
+
+
+
+% Load natbib and apacite
+\usepackage[natbibapa]{apacite}
+\bibliographystyle{apacite} % Set APA citation style
+\setlength{\bibsep}{1.7ex}
+
+
+
+
+\date{}
+
+\begin{document}
+	\title{}
+	\thispagestyle{empty} % No page number on the title page
+	\begin{center}
+\textbf{\Large 
+	DYNAMICS OF MAGNETIZED INFALL IN \\[0.1cm] NON-MINKOWSKI  SPACETIMES: SCHWARZSCHILD \\[0.1cm] METRIC, AND  REISSNER-NORDSTROM METRIC\\[0.1cm]
+}
+	
+			\vspace{3cm}
+		{\fontsize{16}{18}\textbf{A Dissertation  \\
+				\vspace{2cm}
+				Submitted to:\\
+				Central Department of Physics\\
+				Tribhuvan University, Kirtipur
+				in the partial Fulfillment for the \\
+				Requirement of Master's Degree of Science in Physics}}
+	\end{center}
+				\vspace{1.5cm}
+	
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.3\textwidth]{logo.png} % Change path and filename accordingly
+		
+	\end{figure}
+	
+	
+	
+	\begin{center}
+		\textbf{By}\\
+		\textbf {\fontsize{20}{30}NABIN BHUSAL\\
+			Exam Roll No: 7928059\\
+			TU Registration No: 5-2-33-17-2017\\
+		February 2026\\}
+	\end{center}
+	
+	
+	\newpage
+	
+	
+	
+	
+	
+	
+	\begin{center}
+		\section*{\fontsize{14}{16} \bf RECOMMENDATION}
+	\end{center}
+	\pagenumbering{roman}
+	
+	This is to certify  that Mr. Nabin Bhusal
+	% (Symbol No: 7928059 T.U. Registration No: 5-2-33-17-2017) 
+	has successfully carried out a dissertation entitled “ \textbf{ Dynamics of Magnetized Infall in Non-Minkowski Spacetimes: Schwarzschild metric, and Reissner-Nordström Metrics}” under our supervision and guidance.
+	
+	
+  We recommend the dissertation in the partial fulfillment for the requirement of Master's Degree of Science in Physics.
+ 
+	\vspace{3cm}
+\begin{flushleft}
+	
+	\begin{minipage}[t]{0.4\textwidth}
+		\centering
+		................................\\[6pt]
+		\textbf{Dr. Niraj Dhital}\\
+		(Supervisor)\\
+		Associate Professor\\
+		Central Department of Physics\\
+		Tribhuvan University, Kirtipur\\
+		Kathmandu, Nepal
+	\end{minipage}
+	\hfill
+	\begin{minipage}[t]{0.4\textwidth}
+		\centering
+		................................\\[6pt]
+		\textbf{Dr. Chandra Bahadur Singh}\\
+				(Co-Supervisor)\\
+		Associate Professor\\
+		South-Western Institute for Astronomy Research\\
+		Yunnan University\\
+		Yunnan, China
+	\end{minipage}
+	
+\end{flushleft}
+\vspace{1.5cm}
+
+
+	
+	\addcontentsline{toc}{section}{Recommendation}
+	
+	
+	
+	\pagebreak
+
+	
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+\begin{center}
+	{\fontsize{14}{16} \bf EVALUATION}
+\end{center}
+\addcontentsline{toc}{section}{Evaluation}
+
+
+
+
+We hereby certify that we have read this thesis entitled “\textbf{ Dynamics of Magnetized Infall in Non-Minkowski Spacetimes: Schwarzschild metric, and Reissner-Nordström Metrics}” by Nabin Bhusal” and in our opinion, it is satisfactory in terms of scope, content, and quality, and meets the requirements for the award of the Master of Science in Physics degree.
+
+
+\vspace{2cm}
+
+\begin{flushleft}
+	
+	\begin{minipage}[t]{0.4\textwidth}
+		\centering
+		................................\\[6pt]
+		\textbf{Dr. Niraj Dhital}\\
+		Associate Professor\\
+		Central Department of Physics\\
+		Tribhuvan University, Kirtipur\\
+		Kathmandu, Nepal
+	\end{minipage}
+	\hfill
+	\begin{minipage}[t]{0.4\textwidth}
+		\centering
+		................................\\[6pt]
+		\textbf{Dr. Chandra Bahadur Singh}\\
+		Associate Professor\\
+		South-Western Institute for Astronomy Research\\
+		Yunnan University\\
+		Yunnan, China
+	\end{minipage}
+	
+\end{flushleft}
+
+
+\vspace{1cm}
+\begin{flushleft}
+	\begin{minipage}[t]{0.4\textwidth}
+				\centering
+		................................\\[6pt]
+		\textbf{Internal Examiner}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[t]{0.4\textwidth}
+				\centering
+		................................\\[6pt]
+		\textbf{External Examiner}
+	\end{minipage}
+\end{flushleft}
+
+\vspace{1cm}
+\begin{center}
+	................................\\[6pt]
+	\textbf{Prof. Dr. Narayan Prasad Adhikari}\\
+	Head of Department\\
+	Central Department of Physics\\
+	Tribhuvan University, Kirtipur\\
+	Kathmandu, Nepal
+\end{center}
+
+\pagebreak
+
+\begin{center}
+	\section*{\fontsize{14}{16} \bf ACKNOWLEDGMENT}
+\end{center}
+
+\addcontentsline{toc}{section}{Acknowledgment}
+
+
+Remembering the Sun, the god of light; Indra, the bringer of power; Vishnu, resting upon the cosmic lotus; and Shiva, immersed in profound meditation.
+
+I would like to express my deepest gratitude to my supervisors, \textbf{Dr. Niraj Dhital}, \textbf{Dr. Chandra Bahadur Singh}, \textbf{Yogesh Singh Maharjan}, for their continuous guidance, encouragement, and invaluable insights throughout the preparation of this dissertation entitled  \textit{\textbf{Dynamics of Magnetized Infall in Non-Minkowski Spacetimes: Schwarzschild and Reissner--Nordström Metrics}}. Their unwavering support has been instrumental in shaping this work to its present form.
+
+I am sincerely thankful to the Central Department of Physics, Tribhuvan University, for providing the essential academic environment and resources necessary for this research. My heartfelt thanks go to the Head of the Department for their leadership and constant support.
+
+I am profoundly grateful to my family, whose encouragement, patience, and understanding have been the foundation of my academic journey. I also extend my appreciation to my fellow students at the Central Department of Physics for their thoughtful discussions and constructive feedback, which significantly enriched my learning experience.
+
+I would also like to acknowledge the support of the \textbf{B.P.\ Koirala Memorial Planetarium, Observatory and Science Museum} for providing the \textbf{thesis grant (2081) }that greatly assisted the successful completion of this research. Similarly, I want to acknowledge AI tools for assisting in writing and grammatical correction.
+
+Thank you all for your invaluable contributions.
+
+\vspace{2cm}
+
+
+
+\newpage
+	\begin{center}
+	\section*{\fontsize{14}{16} \bf ABSTRACT}
+\end{center}
+	
+	\addcontentsline{toc}{section}{Abstract}
+	
+	
+
+	This thesis presents a comparative study of magnetized radial infall in Schwarzschild and Reissner-Nordström spacetimes. Reformulating the Bisnovatyi-Kogan \& Ruzmaikin model, we systematically analyze free-fall dynamics and equipartition magnetic fields across Newtonian, pseudo-Newtonian, and general relativistic frameworks. Our results demonstrate that spacetime geometry significantly influences both temporal evolution and magnetic field configuration in strong-gravity regimes. The Reissner-Nordström metric exhibits characteristic suppression of infall velocities and magnetic field strengths due to electrostatic repulsion, while the Paczyński-Wiita potential produces artificial enhancement near the horizon. These findings establish quantitative benchmarks for accretion models and highlight the necessity of relativistic treatments for horizon-scale physics.
+	
+	\textbf{Keywords:} general relativity, accretion, black holes, magnetohydrodynamics, Reissner-Nordström metric
+
+
+
+\newpage
+\includepdf[
+pages=1,
+width=1.3\textwidth,
+pagecommand={\thispagestyle{plain}}
+]{nepali.pdf}
+\newpage
+
+
+
+
+\vspace{1cm}
+\tableofcontents
+\thispagestyle{plain}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{-1}}
+\newpage
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}} % restore (adjust if needed)
+
+            
+\listoftables    % Generate the List of Tables
+\pagebreak
+
+
+
+\pagebreak
+\listoffigures
+\pagebreak
+
+
+
+\pagestyle{plain}
+\setcounter{page}{1}
+\pagenumbering{arabic}
+
+
+
+\chapter{Introduction}
+
+\section{Background}
+
+Astrophysical accretion discs constitute one of the most fascinating and influential structures in the universe, shaping phenomena that span from the microscopic scale of dust grain aggregation to the macroscopic evolution of galaxies. These discs emerge as a natural consequence of angular momentum conservation when diffuse gas and plasma begin to spiral inward under the influence of gravity toward a central massive object such as a star, a neutron star, or a black hole \citep{iberall1987physics}. As the infalling material moves closer to the central body, it cannot collapse directly due to its rotational motion; instead, it spreads out into a flattened, rotating configuration - the accretion disc. This geometrically thin yet dynamically complex system becomes a site of intense physical interactions, where gravitational potential energy is efficiently converted into radiation, heat, and mechanical energy through viscous and magnetic processes \citep{bertotti2012physics}. 
+
+The formation and evolution of an accretion disc are governed by a delicate interplay between gravitational attraction, centrifugal forces, magnetic fields, and turbulence. Within the disc, angular momentum must be continuously transported outward to allow matter to drift inward and accrete onto the central object. This transport, often mediated by viscosity or magnetohydrodynamic instabilities such as the magneto-rotational instability (MRI), gives rise to an intricate energy redistribution mechanism that determines both the structure and longevity of the disc \citep{balbus2003enhanced}. The resulting system is far from static - it is characterized by differential rotation, turbulent mixing, shock heating, and magnetic reconnection, all of which contribute to its highly dynamic and luminous nature.
+Accretion discs are thus not only engines of energy release but also laboratories for studying a vast range of physical processes. They provide insights into hydrodynamic and magnetohydrodynamic (MHD) behavior, radiative transfer, and plasma instabilities under extreme conditions of temperature, density, and gravity \citep{guo2024magnetic}. From a broader astrophysical perspective, their influence extends beyond the immediate vicinity of the accreting object: they drive powerful jets and winds, influence stellar and planetary formation, and regulate the growth of supermassive black holes residing at galactic centers \citep{armitage2019physical}. By converting gravitational energy into observable electromagnetic radiation across the spectrum - from radio waves to X-rays and gamma rays - accretion discs connect the invisible dynamics of cosmic matter flow with the luminous tapestry of the observable universe \citep{armitage2011dynamics}. In this way, accretion discs stand as a bridge between the microphysics of plasma interactions and the macrophysics of galactic evolution. Their study not only enhances our understanding of high-energy astrophysical systems but also deepens our comprehension of how structure and order arise from the fundamental forces that govern the cosmos \citep{kormendy2013coevolution}.
+
+
+	
+Furthermore, the accretion of matter onto compact objects represents one of the most fundamental and enduring problems in theoretical astrophysics, as it intimately connects the dynamics of gravitation with the production of high-energy radiation and relativistic outflows. Compact objects such as white dwarfs, neutron stars, and black holes possess intense gravitational fields that can capture surrounding material, converting a portion of its gravitational potential energy into heat, light, and other energetic forms \citep{cen2012physics}. Understanding this process is crucial for interpreting a wide range of astrophysical observations - from X-ray binaries and active galactic nuclei to gamma-ray bursts and tidal disruption events - all of which owe their extraordinary luminosities to accretion-driven mechanisms. Historically, the earliest theoretical models approached the problem under simplifying assumptions to gain fundamental insights into the physics of inflow. One of the pioneering contributions was made by (H. Bondi, 1952), who developed the steady-state Newtonian solution for spherically symmetric accretion onto a compact object\citep{lapi2014coevolution}. In his formulation, the flow was assumed to be adiabatic, non-rotating, and free of magnetic fields, providing a mathematically tractable framework that established the baseline relationship between the mass accretion rate, the sound speed of the ambient medium, and the gravitational potential of the accretor \citep{bondi1952}. Although idealized, the Bondi solution remains a cornerstone in the study of astrophysical accretion, offering valuable intuition for understanding how matter responds to gravity under simple conditions. 
+However, real astrophysical accretion is seldom spherical. The presence of angular momentum profoundly alters the dynamics, leading to the formation of a rotationally supported disc where viscous and magnetic processes become essential for enabling mass inflow. This transition from spherical to disc-like accretion marks a critical evolution in the theoretical understanding of compact-object accretion and sets the stage for more complex and realistic models that incorporate general relativity, magnetic turbulence, and radiative feedback. The development of such models has allowed astrophysicists to explore the intricate coupling between gravity, fluid dynamics, and radiation, thus bridging the gap between analytic theory and numerical simulations of high-energy astrophysical systems. Michel extended this class of solutions to the relativistic Schwarzschild geometry, demonstrating how spacetime curvature alters steady infall \citep{michel1972}.
+	
+While most astrophysical accretion flows possess substantial angular momentum and therefore develop into rotationally supported discs, spherically symmetric models continue to play an instructive and indispensable role in the theoretical study of accretion physics. Such models serve as valuable limiting cases that capture the essential balance between gravity, pressure, and magnetic stresses in the absence of rotation. They also provide analytically tractable frameworks that are often used to test, benchmark, and interpret more sophisticated multidimensional and numerical simulations \citep{bauer2022spherical}. Despite their simplicity, spherical accretion models have proven essential in establishing the physical intuition underlying accretion processes around compact objects. A significant advancement in the classical picture of spherical accretion was achieved with the incorporation of magnetic fields, which introduced new degrees of dynamical complexity and physical realism. The pioneering works of Bisnovatyi-Kogan and Ruzmaikin in the 1970s \citep{bisnovatyi1974, bisnovatyi1976} provided one of the earliest self-consistent magnetohydrodynamic (MHD) formulations of spherical accretion. In their model, a weak but large-scale magnetic field embedded in the accreting medium is carried inward by the flow, where it becomes progressively intensified as a result of flux freezing during gravitational infall. As the field lines are advected toward the center, they are compressed and stretched into a predominantly quasi-radial configuration. This amplification continues until the magnetic pressure grows comparable to the ram pressure of the inflowing gas, leading to significant dynamical consequences. Their analysis revealed that when magnetic pressure attains parity with the hydrodynamic forces, the assumption of perfect spherical symmetry breaks down. The enhanced magnetic tension channels the flow preferentially along the field lines, suppressing radial inflow near the poles while promoting the accumulation of material near the equatorial plane. The resulting configuration exhibits a natural tendency toward the formation of a flattened, magnetically influenced accretion layer \citep{gourgouliatos2010relativistic}. This mechanism highlights that even a relatively weak, ordered magnetic field present at large radii can have a profound effect on the inner accretion structure, angular momentum distribution, and energy transport \citep{duez2005relativistic}.  
+
+The inclusion of magnetic fields in such models marked a profound conceptual turning point in the theoretical understanding of accretion processes. It became increasingly evident that magnetic stresses are not merely secondary corrections but fundamental agents in determining the dynamics, structure, and efficiency of accretion flows. Magnetic fields influence the transport of angular momentum, channel the infall of plasma, and even dictate the geometry of the resulting flow \citep{shibata1990magnetic}. Through magnetic tension and pressure, they are capable of redistributing rotational energy, launching outflows, and coupling the accreting plasma to large-scale astrophysical jets. This realization led to a paradigm shift: accretion could no longer be understood solely through hydrodynamics-it required a fully magnetohydrodynamic treatment to capture the interplay between matter and magnetic fields \citep{lynden1996magnetic}.  
+
+In the decades that followed, this understanding inspired a new generation of theoretical and computational investigations into magnetized accretion. Early analytical studies were gradually succeeded by sophisticated numerical simulations that could capture the nonlinear evolution of magnetized plasma under the influence of gravity. These simulations revealed that magnetic turbulence, generated primarily through the magneto-rotational instability (MRI), acts as a natural and efficient mechanism for angular momentum transport within accretion discs. The MRI enables matter to lose angular momentum and spiral inward, while simultaneously driving outward energy and momentum fluxes that shape the global structure of the disc and its surrounding environment \citep{kluzniak2007magnetically}. Moreover, the inclusion of magnetic fields provided a unified framework for explaining a wide variety of high-energy astrophysical phenomena - from the formation of collimated jets in active galactic nuclei and microquasars to the episodic outflows observed in young stellar objects. The interplay between accretion and ejection processes became a central theme in modern astrophysics, linking the microphysics of plasma interactions to the macroscopic evolution of cosmic structures. Thus, even within their apparent simplicity, magnetized spherical accretion models encapsulate the essential physical principles that bridge the gap between classical hydrodynamics and the rich, multidimensional behavior observed in realistic accretion systems. They serve as a conceptual and computational foundation upon which the modern theory of accretion discs has been constructed. This progression - from spherical hydrodynamic models to fully magnetized, three-dimensional simulations - represents not only a theoretical evolution but also a deepening of our understanding of how gravity, rotation, and magnetic fields cooperate to shape some of the most energetic and dynamic environments in the universe.
+
+	
+In Schwarzschild spacetime, strong gravitational redshift and time dilation modify the relation between proper and coordinate measures of infall\citep{di2019relativistic}.  Flux-freezing implies that field lines advected inward can thread the horizon and establish a magnetosphere\citep{komissarov2012central}. The Reissner-Nordstrom solution is an electrovacuum black hole carrying net charge introduces additional electromagnetic structure and an inner horizon. Charge alters the effective potential experienced by the plasma and can change the rate and geometry of field compression. Studying Reissner-Nordstrom spacetime therefore provides a useful theoretical laboratory for isolating the interplay of curvature and electromagnetic effects in magnetized infall\citep{nakao2024electrification}. Even in the absence of large-scale rotation, magnetized infall modifies angular momentum transport, pressure support, and energy dissipation in the inner flow; large-scale fields advected by the flow can thread the horizon and mediate coupling between the black hole and its environment\citep{shaymatov2021charged}. Establishing a clear and technically precise foundation for these effects is essential for the subsequent derivations and comparisons between Newtonian, pseudo-Newtonian, Schwarzschild, and Reissner-Nordstrom formulations presented in this thesis.
+	
+	\vspace{1em}
+	
+
+
+
+
+\section{Importance of Magnetic Fields in Astrophysics}
+\label{subsec:magnetic_importance}
+
+Magnetic fields pervade the universe on virtually all scales, extending from planetary magnetospheres to stellar interiors, galaxies, clusters, and even the diffuse intergalactic medium \citep{widrow2002origin}. They represent an indispensable component of astrophysical plasmas and play a central role in the formation, structure, and evolution of cosmic systems. On small scales, magnetic fields influence the behavior of charged particles, control plasma confinement, and shape the magnetospheres of planets. On larger scales, their presence governs the dynamics of interstellar and intergalactic gas, affects the rate of star formation, and regulates the evolution of galaxies and clusters through complex feedback processes. 
+
+In planetary systems, magnetic fields arise from dynamo action within the interiors of rotating, conducting bodies, influencing surface activity, radiation belts, and atmospheric retention. As one moves to larger scales - from planets to stars and compact objects such as neutron stars and black holes - the influence of magnetic fields becomes increasingly profound. In stars, they are responsible for sunspots, stellar winds, and flares; in compact remnants, they give rise to pulsar emission and magnetar activity, characterized by some of the strongest magnetic fields observed in nature (up to $10^{15}$~G). These examples underscore that magnetic fields are not merely passive ingredients but are active, energy-storing agents capable of shaping the dynamics and energetics of entire systems.
+
+Beyond their role in stellar and compact-object physics, magnetic fields are also critical in a range of large-scale astrophysical phenomena. During star formation, they mediate the collapse of molecular clouds by opposing gravity through magnetic pressure and tension, thereby influencing fragmentation and the resulting stellar mass distribution \citep{vainshtein1972origin}. In supernova remnants, magnetic fields control the propagation of shock fronts and facilitate the acceleration of cosmic rays through diffusive shock acceleration. On galactic and intergalactic scales, magnetized turbulence contributes to the structure of the interstellar medium and affects the transport of heat and cosmic rays, thereby impacting the thermal and chemical evolution of galaxies \citep{biskamp1989dynamics}. Furthermore, observations of Faraday rotation and synchrotron polarization reveal that magnetic fields thread the large-scale structure of the universe, possibly tracing their origin back to primordial epochs or early cosmic dynamos.
+
+Magnetic fields also play a decisive role in high-energy astrophysics, particularly in systems involving accretion onto compact objects such as black holes and neutron stars. In such environments, they are no longer secondary effects but fundamental agents governing the dynamics of matter, energy, and radiation \citep{schekochihin2007turbulence}. Modern magnetohydrodynamic (MHD) simulations consistently incorporate both poloidal and toroidal field components to capture their intricate influence on accretion flow geometry, jet collimation, and energy extraction \citep{tang2002advanced}. 
+
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.75\linewidth]{magnetic_theory.jpg}
+	\caption[Schematic diagram of the magnetic field structure]{Schematic diagram of the magnetic field structure and current flow around an astrophysical accretion disk and jet. The system is governed by a large-scale poloidal magnetic field, and toroidal magnetic component. This process drives an outward current along the jet axis\cite{Kino_2000}.}
+	\label{fig:magnetic_theory}
+\end{figure}
+The influence of magnetic fields manifests in several key processes:
+\vspace{-0.5cm}
+\begin{itemize}
+	\item \textbf{Angular Momentum Transport:} The magnetorotational instability (MRI) destabilizes even weak magnetic fields in a differentially rotating disk, leading to MHD turbulence and Maxwell stresses that efficiently transport angular momentum outward. This mechanism is now widely accepted as the fundamental driver of accretion in discs \citep{balbus1991powerful}.
+	\item \textbf{Jet and Outflow Launching:} Large-scale ordered magnetic fields are crucial for extracting rotational energy and launching relativistic outflows. The Blandford--Payne mechanism invokes magneto-centrifugal acceleration from disk-anchored field lines, while the Blandford--Znajek process extracts rotational energy directly from a spinning black hole via horizon-threading fields \citep{blandford1977electromagnetic, blandford1982hydromagnetic}. Both mechanisms rely on strong, coherent poloidal fields to collimate and sustain powerful jets observed across different astrophysical systems.
+	\item \textbf{Shock Formation and Particle Acceleration:} Magnetic fields shape shock fronts in supernova remnants and relativistic jets, providing the necessary conditions for cosmic ray acceleration and non-thermal emission processes. They regulate the efficiency of diffusive shock acceleration and determine the resulting spectral characteristics of high-energy particles.
+	\item \textbf{Observational Signatures:} Magnetic fields govern synchrotron and inverse Compton emission, thereby influencing the spectral energy distributions of accreting systems. They also produce measurable polarization signatures in radio, optical, and X-ray bands, offering a direct diagnostic tool for probing the geometry and strength of magnetic fields \citep{weisskopf2006white}.
+\end{itemize}
+
+The origin and amplification of astrophysical magnetic fields remain among the most intriguing open questions in modern astrophysics \citep{broderick2010understanding}. Possible scenarios include advection from the ambient interstellar medium, amplification through small- and large-scale dynamos, or generation via battery effects such as the Biermann mechanism. Regardless of their origin, understanding how magnetic fields are created, sustained, and coupled to astrophysical flows is essential for any comprehensive description of accretion dynamics, jet formation, and cosmic structure evolution.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.65\textwidth]{magnetic_field.png}
+	\caption[Illustration of magnetic field structures in an accretion environment]{Illustration of magnetic field structures in an accretion environment. Poloidal and toroidal components play central roles in angular momentum transport and jet launching \citep{Sheikhnezami2012}.}
+	\label{fig:magnetic_field}
+\end{figure}
+
+
+\section{Basic Physics of Accretion Flows}
+\label{sec:accretion}
+
+Accretion is the process by which gas and plasma are gravitationally captured by a compact object such as a black hole, neutron star, or white dwarf. It plays a fundamental role in astrophysics, powering some of the most luminous sources in the Universe, from X-ray binaries to quasars \citep{frank2002accretion,shapiro1983black}. The efficiency of converting gravitational potential energy into radiation during accretion is typically much higher than that of nuclear fusion, making accretion the dominant energy source in many high-energy systems.
+
+The dynamics of an accretion flow are governed by the basic conservation laws of hydrodynamics. Assuming a Newtonian fluid of density $\rho$, velocity $\mathbf{v}$, pressure $P$, and gravitational potential $\Phi$, the governing equations are:
+
+\begin{itemize}
+	\item \textbf{Continuity (mass conservation):}
+	\begin{equation}
+	\frac{\partial \rho}{\partial t} + \nabla \cdot (\rho \mathbf{v}) = 0,
+	\label{eq:continuity}
+	\end{equation}
+	
+	\item \textbf{Momentum conservation:}
+	\begin{equation}
+	\rho \left( \frac{\partial \mathbf{v}}{\partial t} + (\mathbf{v} \cdot \nabla)\mathbf{v} \right) 
+	= -\nabla P - \rho \nabla \Phi + \mathbf{F}_{\text{visc}},
+	\label{eq:momentum}
+	\end{equation}
+	
+	\item \textbf{Energy conservation:}
+	\begin{equation}
+	\rho \frac{D e}{D t} = -P \nabla \cdot \mathbf{v} + Q^{+} - Q^{-},
+	\label{eq:energy}
+	\end{equation}
+\end{itemize}
+where $e$ is the specific internal energy, $Q^{+}$ and $Q^{-}$ represent the local heating and cooling terms, and $\mathbf{F}_{\text{visc}}$ is the viscous force per unit volume. These equations describe how matter moves, dissipates energy, and radiates as it spirals toward the central object.
+
+The efficiency of accretion can be estimated by comparing the energy released per unit mass:
+\(L_{\text{acc}} \approx \eta \, \dot{M} c^2,\).
+Where $\dot{M}$ is the mass accretion rate and $\eta$ is the radiative efficiency (typically $\eta \sim 0.1$ for accretion onto black holes). This relation highlights how even a modest accretion rate can yield an enormous luminosity.
+% Add to preamble:
+% \usepackage{tikz}
+% \usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+% Preamble (if not already present)
+% \usepackage{tikz}
+% \usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[
+	node distance=7mm and 20mm,
+	every node/.style={font=\small},
+	box/.style={rectangle, draw, rounded corners, align=center, minimum width=32mm, minimum height=7mm, fill=blue!10, inner sep=3pt},
+	decision/.style={diamond, draw, aspect=2, align=center, inner sep=1pt, fill=orange!10},
+	arrow/.style={-{Latex[length=3mm]}, thick},
+	dashedarrow/.style={-{Latex[length=3mm]}, thick, dashed},
+	scale=0.9, transform shape
+	]
+	
+	% ----- Nodes -----
+	\node[box] (supply) {Mass supply \\(ISM, stellar wind, Roche lobe)};
+	\node[decision, below=of supply] (angmom) {Angular momentum \\ significant?};
+	\node[box, below left=of angmom, xshift=-5mm] (spherical) {Spherical / quasi-spherical \\ capture (Bondi-like)};
+	\node[box, below right=of angmom, xshift=5mm] (disk) {Disk formation \\ (rotating flow)};
+	\node[box, below=of spherical] (sph_heating) {Compression heating \\ $\dot{M}_{\rm B}\sim\pi r_B^2 \rho_\infty c_{s,\infty}$ \\ $r_B\sim 2GM/c_{s,\infty}^2$};
+	\node[box, below=of disk] (visc) {Angular momentum transport \\ (viscosity / MRI / turbulence) \\ $\nu=\alpha c_s H$; steady thin-disk: $\dot{M}=3\pi\nu\Sigma$};
+	\node[box, below=of visc] (heat) {Dissipation $\to$ Heat (viscous/advective)};
+	\node[box, below=of heat] (rad) {Radiation (thermal, X-ray, UV) \\ $L\approx\eta\dot{M}c^2$};
+	
+	% ----- Outflow box (center middle between branches) -----
+	\node[box, below=9cm of angmom] (outflow) {Outflow / Jet \\ (if present) \\ removes mass, angular momentum};
+	
+	% ----- Main flow arrows -----
+	\draw[arrow] (supply) -- (angmom);
+	\draw[arrow] (angmom) -| node[pos=0.25, left, font=\footnotesize] {no} (spherical);
+	\draw[arrow] (angmom) -| node[pos=0.25, right, font=\footnotesize] {yes} (disk);
+	\draw[arrow] (spherical) -- (sph_heating);
+	\draw[arrow] (disk) -- (visc);
+	\draw[arrow] (sph_heating) -- (rad);
+	\draw[arrow] (visc) -- (heat);
+	\draw[arrow] (heat) -- (rad);
+	
+	% ----- Dashed arrows to centered outflow -----
+\draw[dashedarrow] (visc.west) to[out=180,in=70,looseness=1.0] (outflow.north);
+\draw[dashedarrow] (heat.west) to[out=180,in=20,looseness=1.0] (outflow.north);
+\draw[dashedarrow] (sph_heating.east) to[out=0,in=150,looseness=1.0] (outflow.north);
+
+\draw[dashedarrow] (outflow.east) to[out=-90,in=-70,looseness=1.0] (rad.south);
+
+
+
+	
+	% ----- Key thresholds note -----
+	\node[font=\footnotesize, align=left, right=of angmom, xshift=10mm] (note) {
+		Key thresholds:\\
+		$L_{\rm Edd}=\dfrac{4\pi G M m_p c}{\sigma_T}$\\
+		$\dot{M}_{\rm Edd}=L_{\rm Edd}/(\eta c^2)$
+	};
+	
+	\end{tikzpicture}
+	\caption[Simplified flowchart showing basic accretion pathways with a central outflow/jet channel]{Simplified flowchart showing basic accretion pathways with a central outflow/jet channel. Dashed arrows indicate diversion of mass and angular momentum into outflows.}
+	\label{fig:accretion_flow_centered}
+\end{figure}
+
+
+
+
+Matter from the surrounding interstellar medium or a companion star is drawn toward the compact object under the influence of gravity. 
+However, due to the presence of angular momentum, the infalling material cannot collapse directly onto the central object and instead forms a rotating accretion disk \citep{frank2002accretion}. 
+Within this disk, viscous forces--arising from turbulence, magnetic instabilities, or molecular interactions--transport angular momentum outward, allowing mass to spiral inward. 
+As the material moves closer to the compact object, gravitational potential energy is progressively converted into thermal energy, heating the plasma to extremely high temperatures \citep{longair2011high}. 
+This hot gas then radiates energy, predominantly in the X-ray and ultraviolet bands. 
+In certain systems, magnetic and rotational processes can further channel part of the accreted energy and mass into powerful outflows or relativistic jets, which expel material away from the system \citep{mcnamara2010radio}. These principles constitute the foundation of accretion physics and serve as the basis for more advanced models, such as thin disks, advection-dominated accretion flows (ADAFs), and super-Eddington accretion regimes \citep{frank2002accretion,shapiro1983black}.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.75\textwidth]{accretion.png}
+	\caption[Schematic representation of an accretion flow]{Schematic representation of an accretion flow. Magnetic fields mediate angular momentum transport, drive turbulence, and enable the launching of jets and winds.}
+	\label{fig:accretion}
+\end{figure}
+
+
+%	@misc{RSF_image,
+%		author       = {{Russian Science Foundation}},
+%		title        = {Astrophysical schematic illustration},
+	%	year         = {2025},
+%		howpublished = {\url{https://rscf.ru/upload/iblock/393/39398daee0e517fe0556ea02bef1467a.png}},
+%		note         = {Accessed: 2025-08-26}
+%	}
+	
+		
+	
+\section{Objectives }
+\label{subsec:objectives}
+\subsection{Primary Objective}
+
+To compare model basesd on dynamics of Magnetized Infall in Non-Minkowski Spacetimes: Schwarzschild metric, and Reissner-Nordström Metrics by reformulating the classic model of BisnovatyiKogan1976 within the framework of the Paczyński-Wiita pseudo-Newtonian potential and  Reissner--Nordström Spacetime and to systematically compare the results with the original Newtonian case.
+
+\subsection{Specific Objective}
+\begin{enumerate}
+	\item To derive derivation of free fall and compare in different metrics. 
+	\item Solve these new equations to obtain the stationary, self-similar magnetized flow structure in the different case, particularly under the equipartition assumption.
+	\item Discuss the implications of these differences for our understanding of magnetized accretion onto black holes and the validity of spin in the crucial inner region.
+\end{enumerate}
+	
+	
+
+	
+	\chapter{Literature Review}
+	
+	The interaction between magnetic fields and accretion flows has been extensively studied in theoretical astrophysics. Three foundational papers by Bisnovatyi-Kogan, Ruzmaikin, and Nakao et al. provide crucial insights into different aspects of this complex phenomenon.
+	
+	Bisnovatyi-Kogan \& Ruzmaikin (1974) established the fundamental framework for understanding magnetic field amplification during spherical accretion onto Schwarzschild black holes. Their exact non-stationary solution demonstrated that even weak initial magnetic fields become significantly amplified through the accretion process. The field components evolve as:
+	\begin{align*}
+	B^r(r,t) &= B_0 \cos\theta \frac{x^2}{x_0^2} \sqrt{1 - x_0} \\
+	B^\theta(r,t) &= -\frac{B_0}{r_g} \sin\theta \frac{x^{3/2}}{x_0^{1/2}} \sqrt{1 - x_0}
+	\end{align*}
+	where $x = r_g/r$. This work showed continuous temporal growth of field strength and the development of quasi-radial field geometry near the horizon. They estimated significant synchrotron luminosity from relativistic regions under equipartition conditions.
+	
+	In their 1976 paper, Bisnovatyi-Kogan \& Ruzmaikin extended this analysis to two-dimensional stationary MHD solutions, demonstrating how amplified magnetic fields break spherical symmetry and lead to disc formation. They identified three flow zones: non-stationary subsonic outer flow, transition region, and stationary supersonic inner flow with equipartition. Their self-similar solution for the equipartition region:
+	\begin{align*}
+	v_r &= -\sqrt{2GM/r} \, f(\theta) \\
+	v_\theta &= \sqrt{2GM/r} \, g(\theta)
+	\end{align*}
+	with $f^2 + g^2 = 1$, showed how magnetic pressure diverts equatorial inflow, forming thin accretion discs. They analyzed both laminar and turbulent disc structures, providing scaling laws and predicting spectral characteristics across optical to X-ray wavelengths for different black hole masses.
+	
+	Nakao et al. (2024) approached the problem from a different perspective, investigating black hole electrification through selective accretion from electron-proton plasma. Their relativistic analysis revealed differential accretion probabilities:
+	\[
+	\Delta P = P_p - P_e \simeq \frac{1}{R^2}\left(\frac{m_p c^2}{k_B T_p} - \frac{m_e c^2}{k_B T_e}\right)
+	\]
+	leading to spontaneous charging. For equal temperatures, black holes acquire positive charge due to $m_p \gg m_e$, with maximum charge:
+	\[
+	q_{\text{max}} = \frac{4\pi\varepsilon_0 G M m_p}{e}
+	\]
+	They demonstrated that this charging significantly affects particle dynamics, increasing ISCO radii above $3r_g$ for any non-zero charge.
+	
+	These works collectively establish that electromagnetic effects-whether from external field amplification or selective particle accretion-fundamentally influence black hole accretion dynamics, flow geometry, and radiative signatures.
+
+
+
+
+	
+
+\chapter{Theory and Derivation }
+\vspace{-.5 cm}
+\section{Derivation of free fall}
+\vspace{-.5 cm}
+\subsection{In the Newtonian potential or Schwarzschild Spacetime}
+\vspace{-.5 cm}
+
+
+For a particle moving along a timelike worldline, the four--velocity is defined as
+\(
+u^\mu = \frac{dx^\mu}{d\tau},
+\)
+where $\tau$ is the particle’s proper time. Since proper time is the natural clock carried by the particle, the four--velocity must be normalized with respect to the spacetime metric $g_{\mu\nu}$.  
+In the metric signature $(+,-,-,-)$, this normalization condition is
+\(u^\mu u_\mu = g_{\mu\nu} u^\mu u^\nu = 1,\) ensuring that the worldline is timelike. Physically, this expresses that the spacetime interval along the trajectory of a massive particle corresponds to its proper time, so that the four--velocity always has unit magnitude in spacetime.
+
+The Schwarzschild line element describing the spacetime around a static, spherically symmetric mass $M$ is
+\begin{equation}
+ds^2 = \left(1-\frac{r_g}{r}\right)c^2 dt^2
+- \left(1-\frac{r_g}{r}\right)^{-1} dr^2
+- r^2 \left(d\theta^2 + \sin^2\theta\, d\phi^2\right),
+\end{equation}
+
+
+Where the Schwarzschild radius is defined as
+\(r_g = {2GM}/{c^2}.\)
+For a particle undergoing purely radial motion, the angular components of the four--velocity vanish, i.e.\ $u^\theta = u^\phi = 0$.  
+The relevant metric components are then
+\( g_{00} = \left(1 - \frac{r_g}{r}\right)c^2 \) and \( g_{rr} = -\left(1 - \frac{r_g}{r}\right)^{-1} \).
+The normalization condition for the four--velocity becomes \(g_{00}(u^0)^2 + g_{rr}(u^r)^2 = 1\). Equivalently, this can be written as following. In geometrized units ($c=1$), this simplifies also.
+
+\(
+\left(1-\frac{r_g}{r}\right)c^2 (u^0)^2
+- \left(1-\frac{r_g}{r}\right)^{-1} (u^r)^2 = 1.
+\label{eq:norm_explicit}
+\)
+\begin{equation}
+\left(1-\frac{r_g}{r}\right)(u^0)^2
+- \left(1-\frac{r_g}{r}\right)^{-1}(u^r)^2 = 1.
+\label{eq:norm_c1}
+\end{equation}
+
+
+Schwarzschild spacetime admits a timelike Killing vector, which implies conservation of energy along geodesics. For a freely falling particle, the conserved specific energy (energy per unit rest mass) is given by
+\(\frac{E}{mc^2} = \left(1-\frac{r_g}{r}\right)u^0.\) If the particle starts from rest at infinity, $\tfrac{E}{mc^2} = 1$, leading to
+\(u^0 = {1}/{\,(1-\tfrac{r_g}{r})\,}.\) Physically, this means that as the particle approaches the Schwarzschild radius, its rate of change of coordinate time $t$ with respect to proper time $\tau$ grows without bound, reflecting gravitational time dilation. Using in the normalized condition.
+\begin{align*}
+\left(1-\frac{r_g}{r}\right)\left[\frac{1}{\,1-\frac{r_g}{r}\,}\right]^2
+- \left(1-\frac{r_g}{r}\right)^{-1}(u^r)^2 &= 1, \\[6pt]
+\frac{1}{\,1-\frac{r_g}{r}\,}
+- \left(1-\frac{r_g}{r}\right)^{-1}(u^r)^2 &= 1.
+\end{align*}
+Multiplying through by $\left(1-\tfrac{r_g}{r}\right)$ yields
+\[
+1 - (u^r)^2 = 1 - \frac{r_g}{r} \;\Rightarrow\; (u^r)^2 = \frac{r_g}{r}.
+\]
+The final expressions for the four--velocity components of a particle in radial free fall from rest at infinity are therefore
+\begin{equation}
+\boxed{
+	u^0 = \frac{1}{\,1-\tfrac{r_g}{r}\,}, 
+	\qquad
+	u^r = -\sqrt{\tfrac{r_g}{r}}
+}
+\end{equation}
+These relations describe how the proper-time evolution of the particle is related to both the Schwarzschild coordinate time $t$ and the radial coordinate $r$.  
+They also highlight the strong-field behavior near the event horizon: while $u^r$ remains finite, $u^0$ diverges as $r \to r_g$, corresponding to the infinite time dilation experienced by a distant observer.
+From these expressions, the coordinate relation between $t$ and $r$ follows as:
+\begin{equation}
+\frac{dt}{dr} = \frac{u^0}{u^r}
+= -\frac{1}{c(1-x)\sqrt{x}}.
+\end{equation}
+
+Since \( x = \frac{r_g}{r} \), differentiation gives \( dx = -\frac{r_g}{r^2}\,dr = -\frac{x^2}{r_g}\,dr \), hence \( dr = -\frac{r_g}{x^2}\,dx \). Thus,
+\begin{equation}
+\frac{dt}{dx}
+= \frac{dt}{dr}\frac{dr}{dx}
+= \left(-\frac{1}{c(1-x)\sqrt{x}}\right)\left(-\frac{r_g}{x^2}\right)
+= \frac{r_g}{c}\,\frac{1}{x^{5/2}(1-x)}.
+\end{equation}
+
+Integrating from the initial location $x_0$ at $t=0$ to the current position $x$ at time $t$ yields
+\begin{equation}
+\frac{ct}{r_g}
+= \int_{x_0}^{x}\frac{dx'}{x'^{5/2}(1-x')}.
+\end{equation}
+Evaluating the integral by partial fractions gives the standard closed-form relation
+\begin{equation}
+\boxed{
+	\frac{ct}{r_g}
+	= \frac{x^{-3/2}-x_0^{-3/2}}{3}
+	+ \left(\sqrt{x}-\sqrt{x_0}\right)
+	+ 2\ln\!\frac{1+\sqrt{x}}{1+\sqrt{x_0}}
+}
+\end{equation}
+which implicitly relates the variables $(x,t)$ to the Lagrangian label $x_0$.  
+In general relativity, no simple explicit form of $x_0(x,t)$ exists, and this relation must typically be handled numerically or through approximate expansions.
+In the weak-field limit ($x, x_0 \ll 1$), we can expand $\sqrt{x} \ll 1$ and use $\ln\!\frac{1+\sqrt{x}}{1+\sqrt{x_0}} = \mathcal{O}(\sqrt{x})$.  
+The dominant term then becomes
+\begin{equation}
+\frac{ct}{r_g} \simeq \frac{x^{-3/2} - x_0^{-3/2}}{3},
+\end{equation}
+Inverting this expression gives
+\begin{equation}
+x_0 \simeq x\left(1+\frac{3ct}{2r_g}x^{3/2}\right)^{-2/3},
+\end{equation}
+which agrees with the familiar Newtonian result for free fall.  
+
+
+In another way, to analyze the temporal evolution of free-fall trajectories in the Newtonian framework, we begin with the classical gravitational potential, describing the motion of a test particle falling radially toward a central mass \( M \). Neglecting relativistic effects, the total mechanical energy for free fall from rest at infinity is
+\[
+\frac{1}{2}v^2 + \Phi_N(r) = 0 
+\quad \Rightarrow \quad 
+v(r) = -\sqrt{\frac{2GM}{r}},
+\]
+Where the negative sign denotes inward motion. Integrating the equation of motion,
+\(\frac{dr}{dt} = -\sqrt{{2GM}/{r}},\) gives the elapsed time for a particle to fall from an initial radius \( r_0 \) to \( r \):
+\[
+t = \int_{r_0}^{r} -\sqrt{\frac{r'}{2GM}}\,dr' 
+= \frac{2}{3\sqrt{2GM}}\left(r_0^{3/2} - r^{3/2}\right).
+\]
+
+Recalling the gravitational radius \( r_g = \frac{2GM}{c^2} \), one obtains \( \sqrt{2GM} = c\sqrt{r_g} \). Defining the dimensionless variables
+\(
+x = \frac{r_g}{r}, 
+x_0 = \frac{r_g}{r_0},
+\)
+the expression becomes:
+\[
+ct = \frac{2r_g}{3}\left(x_0^{-3/2} - x^{-3/2}\right).
+\]
+Solving for \( x_0 \) yields
+\[
+x_0 = \left(x^{-3/2} + \frac{3ct}{2r_g}\right)^{-2/3}
+= x\left(1 + \frac{3ct}{2r_g}x^{3/2}\right)^{-2/3}.
+\]
+
+Rewriting in terms of the physical radius \( r = r_g/x \), we find
+\[
+\boxed{
+	r_0 = r\left(1 + \frac{3ct\,r_g^{1/2}}{2r^{3/2}}\right)^{2/3}.
+}
+\]
+
+This expression directly relates the initial position \( r_0 \) to the instantaneous radius \( r \), the gravitational radius \( r_g \), and the elapsed time \( t \). 
+It provides a compact Newtonian description of radial infall and serves as a useful baseline for comparison with relativistic or pseudo-Newtonian (e.g., Paczyński--Wiita) models that more accurately capture dynamics near the event horizon.
+
+
+
+\vspace{-.5 cm}
+\subsection{Pseudo Newtonian Potential}
+\vspace{-.5 cm}
+For the pseudonewtonian case the magnetic flux will be the universally same in both radial and tangential coordinate. For pesudo newtonian expression we have to consider Paczy\'nski--Wiita potential.  We start from the Paczy\'nski--Wiita potential with 	 $r_g = \frac{2GM}{c^2}$ is the gravitational radius.
+\[
+\Phi_{\rm PW}(r) = -\frac{GM}{r-r_g}, 
+\]
+
+
+For a particle, as a plasma in the surrounding of the black hole, having the pseudo newtonian potential, falling from rest at infinity, conservation of energy gives.
+\[
+\frac{1}{2}v^2 + \Phi_{\rm PW}(r) = 0
+\quad\Rightarrow\quad
+v(r) = -\sqrt{\frac{2GM}{r-r_g}},
+\]
+The above expression represents the radial infall velocity \(v(r)\) of a particle moving toward a central mass \(M\) under gravity, using an effective potential that accounts for strong-field effects. The term \(\frac{2GM}{r-r_g}\) arises from energy conservation in the presence of the Paczy\'nski--Wiita potential, where \(r_g = \frac{2GM}{c^2}\) is the Schwarzschild radius. This form differs from the Newtonian case \(\frac{2GM}{r}\) by replacing \(r\) with \(r - r_g\), which causes the velocity to diverge as \(r \to r_g\), mimicking the behavior near a black hole horizon. The negative sign indicates inward radial motion toward the central object. At large distances, \(r \gg r_g\), the velocity reduces to the Newtonian free-fall speed \(v(r) \approx -\sqrt{2GM/r}\), while close to \(r_g\) the magnitude of \(v(r)\) increases sharply. This description is commonly used in accretion flow studies as a pseudo-Newtonian approximation to capture essential relativistic features without solving the full Einstein field equations. Thus the radial equation of motion is
+\[
+\frac{dr}{dt} = -\sqrt{\frac{2GM}{r-r_g}}.
+\]
+Separating variables and integrating from $r_0$ (at $t=0$) to $r$ (at time $t$):
+\begin{align*}
+t &= \int_{r_0}^r -\sqrt{\frac{r'-r_g}{2GM}}\,dr'
+\end{align*}
+\vspace{-1cm}
+\begin{equation}
+t = \frac{2}{3\sqrt{2GM}} \left[ (r_0 - r_g)^{3/2} - (r - r_g)^{3/2} \right].
+\label{eq:pw_time}
+\end{equation}
+
+Multiply by $c$ on both of the sides and convert to $x,x_0$ variables as we required. Recalling that $r_g = {2GM/c^2}$, is the Schwarzschild radius. where \(G\) is the gravitational constant, \(M\) is the mass of the central object, and \(c\) is the speed of light. It represents the radial coordinate of the event horizon for a non-rotating, uncharged black hole, obtained by equating the Newtonian escape velocity to the speed of light. Any object whose physical radius lies within \(r_g\) cannot emit signals that escape to infinity.
+\[
+ct = \frac{2}{3\sqrt{r_g}} \left[ (r_0 - r_g)^{3/2} - (r - r_g)^{3/2} \right].
+\]
+
+We now introduce the dimensionless variables
+\(x = \frac{r_g}{r}, \qquad x_0 =\frac{r_g}{r_0},\)
+Where \(r_g = \frac{2GM}{c^2}\) is the Schwarzschild radius, \(r\) is the instantaneous radial coordinate of the particle, and \(r_0\) is the initial radial position. These substitutions are convenient for simplifying the algebra in subsequent derivations, as they allow all radial distances to be expressed in terms of the gravitational radius \(r_g\), making the equations dimensionless and more compact. From these,
+\[
+r - r_g = \frac{r_g}{x} - r_g = r_g\left(\frac{1}{x} - 1\right) = r_g\frac{1-x}{x},
+\]
+and similarly
+\[
+r_0 - r_g = r_g\frac{1-x_0}{x_0}.
+\]
+Raising to the $3/2$ power:
+\[
+(r - r_g)^{3/2} = r_g^{3/2}(1-x)^{3/2}x^{-3/2}, \qquad
+(r_0 - r_g)^{3/2} = r_g^{3/2}(1-x_0)^{3/2}x_0^{-3/2}.
+\]
+
+Substitute these into the $ct$ expression:
+\begin{align*}
+ct &= \frac{2}{3\sqrt{r_g}} \left[ r_g^{3/2}x_0^{-3/2}(1-x_0)^{3/2} - r_g^{3/2}x^{-3/2}(1-x)^{3/2} \right] \\
+&= \frac{2r_g}{3} \left[ x_0^{-3/2}(1-x_0)^{3/2} - x^{-3/2}(1-x)^{3/2} \right].
+\end{align*}
+Notice that $x^{-3/2}(1-x)^{3/2} = \left( \frac{1-x}{x} \right)^{3/2}$, so we can write
+\begin{equation}
+\boxed{
+	ct = \frac{2r_g}{3} \left[ \left( \frac{1-x_0}{x_0} \right)^{3/2} - \left( \frac{1-x}{x} \right)^{3/2} \right].
+}
+\label{eq:pw_mapping}
+\end{equation}
+Let
+\[
+B \equiv \left( \frac{1-x}{x} \right)^{3/2} + \frac{3ct}{2r_g}.
+\]
+This is a simple linear equation in $x_0$:
+\[
+1 - x_0 = x_0 B^{2/3}
+\quad\Rightarrow\quad
+1 = x_0\left[ 1 + B^{2/3} \right].
+\]
+Hence
+\begin{equation}
+\boxed{
+	x_0 = \frac{1}{\,1 + \left[ \left( \dfrac{1-x}{x} \right)^{3/2} + \dfrac{3ct}{2r_g} \right]^{2/3}}.
+}
+\label{eq:pw_x0}
+\end{equation}
+
+
+Using dimensionless variables such as $x = r_g/r$ and $x_0 = r_g/r_0$ simplifies the algebra and makes the equations more compact. 
+However, these forms are less intuitive physically. Expressing the results in terms of the actual radii $r$ and $r_0$ makes the equations easier to interpret, showing the particle's position and evolution over time. 
+The term $(r-r_g)$ highlights the effect of the pseudo-Newtonian potential near the Schwarzschild radius. 
+Thus, while dimensionless variables help with calculations, writing the results in $r$ connects the mathematics to the physical situation and allows easier comparison with Newtonian and relativistic cases. So, We start from the pseudo-Newtonian free-fall relation expressed in dimensionless variables,
+\[
+ct = \frac{2r_g}{3}\left[ \left(\frac{1-x_0}{x_0}\right)^{3/2} - \left(\frac{1-x}{x}\right)^{3/2} \right],
+\qquad
+x=\frac{r_g}{r},\;\; x_0=\frac{r_g}{r_0},
+\]
+where $r_g = \tfrac{2GM}{c^2}$ is the Schwarzschild radius.  
+The use of $x$ and $x_0$ is algebraically convenient, since these dimensionless ratios eliminate units and simplify intermediate expressions. However, for physical interpretation it is more meaningful to rewrite the result directly in terms of the actual radial coordinates $r$ and $r_0$.
+
+
+
+Since
+\[
+\frac{1-x}{x}=\frac{r-r_g}{r_g},
+\]
+we obtain
+\[
+\left(\frac{1-x}{x}\right)^{3/2}=\frac{(r-r_g)^{3/2}}{r_g^{3/2}}.
+\]
+Defining
+\[
+B \equiv \left(\frac{1-x}{x}\right)^{3/2} + \frac{3ct}{2r_g}
+= \frac{(r-r_g)^{3/2}}{r_g^{3/2}} + \frac{3ct}{2r_g},
+\]
+the algebra gives
+\[
+\frac{1-x_0}{x_0}=B^{2/3}
+\quad\Rightarrow\quad
+x_0=\frac{1}{1+B^{2/3}}.
+\]
+
+
+
+Thus the initial radius can be written as
+\[
+r_0=\frac{r_g}{x_0}=r_g\big[1+B^{2/3}\big].
+\]
+Substituting $B$, we arrive at the compact pseudo-Newtonian mapping,
+\[
+\boxed{\;
+	r_0 = r_g + \left((r-r_g)^{3/2} + \frac{3ct}{2}\,r_g^{1/2}\right)^{2/3}
+	\; }.
+\]
+
+
+This result shows how the initial radial position $r_0$ of a particle is related to its instantaneous location $r$ after a time $t$ in the pseudo-Newtonian framework. Writing the relation in terms of the physical coordinates $r$ and $r_0$ rather than the dimensionless ratios $x$ and $x_0$ makes the expression directly interpretable in terms of spatial scales. The presence of $(r-r_g)$ highlights the effective potential barrier introduced by the pseudo-Newtonian correction, which mimics the existence of the event horizon at $r=r_g$. Furthermore, the additional term involving $ct$ represents the time evolution of the infall process, while the explicit $r_g$ dependence emphasizes the role of the central mass. Hence, although the algebra is simplified in $x$-variables, expressing the final result in terms of $r$ is essential for physical applications, comparisons with Newtonian and relativistic limits, and for interpreting how matter approaches the black hole in a pseudo-Newtonian potential.
+
+
+For $x \ll 1$, we have $\frac{1-x}{x} \approx x^{-1}$, so
+\[
+\left( \frac{1-x}{x} \right)^{3/2} \approx x^{-3/2}, \quad
+B \approx x^{-3/2} + \frac{3ct}{2r_g} \quad \Rightarrow \quad
+x_0 \approx x\left( 1 + \frac{3ct}{2r_g}x^{3/2} \right)^{-2/3}.
+\]
+In this limit, the relativistic expression reduces to the Newtonian form, as expected for $r \gg r_g$.
+
+
+
+% Analysis \\
+
+
+	
+	\subsection{Free-Fall in Reissner--Nordström Spacetime}
+	The Reissner--Nordström metric for a charged mass is
+	\[
+	ds^2 = -f(r)c^2 dt^2 + \frac{dr^2}{f(r)} + r^2(d\theta^2 + \sin^2\theta \, d\phi^2), 
+	\quad \text{where} \quad f(r) = 1 - \frac{r_g}{r} + \frac{Q^2}{r^2},
+	\]
+	
+	The trajectory of a test particle undergoing radial free fall from rest at infinity is governed by the geodesic equations. The static nature of the spacetime implies the existence of a timelike Killing vector $\boldsymbol{\xi} = \partial_t$, which yields a conserved quantity: the energy per unit rest mass. This is expressed as For radial free-fall from infinity, the conserved energy per unit mass is \(E/m = c^2\). The four-velocity components satisfy:
+	\begin{equation}
+	\frac{E}{m} = -\boldsymbol{\xi} \cdot \boldsymbol{u} = -g_{tt} u^t = f(r)c^2 \frac{dt}{d\tau}.
+	\label{eq:RN_energy}
+	\end{equation}
+	Applying the boundary condition that the particle is at rest at spatial infinity, where $f(r) \to 1$, the specific energy is found to be $E/m = c^2$. Substituting this into Eq. \eqref{eq:RN_energy} provides the temporal component of the four–velocity:
+	\begin{equation}
+	u^t = \frac{dt}{d\tau} = \frac{1}{f(r)}.
+	\label{eq:RN_ut}
+	\end{equation}
+	
+	The second governing equation is the normalization condition for the four–velocity of a massive particle, $g_{\mu\nu}u^\mu u^\nu = -c^2$. For purely radial motion ($u^\theta = u^\phi = 0$), this condition reduces to:
+	\begin{equation}
+	-f(r)c^2 (u^t)^2 + \frac{1}{f(r)}(u^r)^2 = -c^2.
+	\label{eq:RN_norm}
+	\end{equation}
+	
+	Substituting the result for $u^t$ from Eq. \eqref{eq:RN_ut} leads to:
+	\begin{align}
+	-\frac{c^2}{f(r)} + \frac{1}{f(r)}\left(\frac{dr}{d\tau}\right)^2 &= -c^2, \\
+	\left(\frac{dr}{d\tau}\right)^2 &= c^2 f(r) \left(1 - \frac{1}{f(r)}\right) = c^2 (f(r) - 1).
+	\end{align}
+	Using the explicit form of $f(r)$ from above expression, we find $f(r) - 1 = -r_g/r + Q^2/r^2$. Thus, the radial component is given by:
+	\begin{equation}
+	\left(\frac{dr}{d\tau}\right)^2 = c^2 \left( \frac{r_g}{r} - \frac{Q^2}{r^2} \right).
+	\label{eq:RN_ursq}
+	\end{equation}
+	For inward motion (infall), the physical solution is the negative root:
+	\begin{equation}
+	u^r = \frac{dr}{d\tau} = -c \sqrt{ \frac{r_g}{r} - \frac{Q^2}{r^2} }.
+	\label{eq:RN_ur}
+	\end{equation}
+	
+	To determine the coordinate time $t$ required for a particle to fall from an initial radius $r_0$ to a radius $r$, we combine Eqs. \eqref{eq:RN_ut} and \eqref{eq:RN_ur}:
+	\begin{equation}
+	\frac{dt}{dr} = \frac{u^t}{u^r} = -\frac{1}{c f(r) \sqrt{ \frac{r_g}{r} - \frac{Q^2}{r^2} }}.
+	\end{equation}
+Integrating from the initial radial position \(r_0\) to a general radius \(r\) gives the coordinate time \(t\) experienced by a distant observer:
+\[
+t = \int_{r_0}^{r} \frac{dt}{dr} \, dr = \int_{r}^{r_0} \frac{1}{c \, f(r) \sqrt{\frac{r_g}{r} - \frac{Q^2}{r^2}}} \, dr,
+\]
+where the limits are reversed to account for inward motion (\(r < r_0\)). Physically, this integral measures how the coordinate time \(t\) accumulates as the particle falls radially toward the charged mass.
+
+
+To simplify the integral, we introduce dimensionless variables \(x = \tfrac{r_g}{r}\), \(x_0 = \tfrac{r_g}{r_0}\), and \(q = \tfrac{Q}{r_g}\), where \(r_0\) is the particle’s starting distance and \(Q\) is the central charge. In these terms, the metric function and radial differential become \(\tfrac{r_g}{r} = x\), \(\tfrac{Q^2}{r^2} = q^2 x^2\), \(f(r) = 1 - x + q^2 x^2\), and \(dr = -\tfrac{r_g}{x^2}dx\). Physically, \(x\) represents the gravitational field strength relative to the Schwarzschild radius \(r_g\), while \(q\) quantifies the relative influence of charge on the spacetime geometry.
+
+
+Substituting these into the coordinate time integral gives
+\[
+t = \frac{1}{c} \int_r^{r_0} \frac{dr}{f(r) \sqrt{\frac{r_g}{r} - \frac{Q^2}{r^2}}} 
+= \frac{1}{c} \int_{x}^{x_0} \frac{-r_g/x^2 \, dx}{(1 - x + q^2 x^2) \sqrt{x - q^2 x^2}}.
+\]
+Which can be solved to get:
+\begin{equation}
+ct = r_g \int_{x_0}^{x} \frac{dx}{x^{5/2} (1 - x + q^2 x^2) \sqrt{1 - q^2 x}}. \tag{*}
+\end{equation}
+
+
+ This integral expresses the coordinate time measured by a distant observer for a particle to fall from \(r_0\) to \(r\). The factors in the integrand account for both gravitational time dilation (\(f(r)\)) and the radial velocity of the particle. The initial position \(x_0\) is determined implicitly by the coordinate time integral:
+\begin{equation}
+\boxed{
+	ct = r_g \int_{x_0}^{x} \frac{dx}{x^{5/2} \left(1 - x + q^2 x^2\right) \sqrt{1 - q^2 x}}}
+\end{equation}
+
+
+where \(x = r_g/r\), \(q = Q/r_g\), and \(r_g = 2GM/c^2\).  
+For given \(x\) and \(t\), the lower limit \(x_0\) can be obtained numerically by inverting this integral.  
+This expression fully accounts for the Reissner–Nordström geometry without any weak-field approximation. For Weak-field approximation, Far from the central mass (\(x, x_0 \ll 1\)), the gravitational and electric effects are small, so we can approximate:
+\(1 - x + q^2 x^2 \approx 1, \quad \sqrt{1 - q^2 x} \approx 1.\)
+Then the integral reduces to
+\[
+ct \approx r_g \int_{x_0}^{x} x^{-5/2} dx.
+\]
+\[
+\int x^{-5/2} dx = -\frac{2}{3} x^{-3/2} \quad \Rightarrow \quad
+ct = r_g \left[-\frac{2}{3} x^{-3/2} \right]_{x_0}^{x} = \frac{2 r_g}{3} \left( x_0^{-3/2} - x^{-3/2} \right).
+\]
+In the weak-field limit, the coordinate time grows primarily due to the Newtonian gravitational effect. The electric charge contributes negligibly, so the fall behaves almost like in classical gravity. From the above expression:
+\[
+x_0^{-3/2} - x^{-3/2} = \frac{3ct}{2r_g} \quad \Rightarrow \quad
+x_0^{-3/2} = x^{-3/2} + \frac{3ct}{2r_g}.
+\]
+Raising both sides to the power \(-2/3\) yields the initial position in terms of coordinate time:
+\begin{equation}
+\boxed{x_0 = \left( x^{-3/2} + \frac{3ct}{2r_g} \right)^{-2/3} 
+	= x \left( 1 + \frac{3ct}{2r_g} x^{3/2} \right)^{-2/3}}.
+\end{equation}
+ This equation shows how the initial radial position \(x_0\) (or \(r_0\)) is related to the current position \(x\) after a time \(t\) as measured by a distant observer. It correctly captures the slowing of the fall near the central mass due to gravitational time dilation in the weak-field regime.
+
+
+
+
+
+
+\section{Equipartition Stationary Flow Condition}
+\vspace{-.5cm}
+Equipartition refers to a state in which different forms of energy (e.g., magnetic, kinetic, and thermal) in a plasma are roughly equal in magnitude.
+\vspace{-.5cm}
+\subsection{Newtonian Potential}
+\vspace{-.5cm}
+To establish a baseline expectation for the magnetic field strength, we first consider the behavior in the Newtonian limit, where general relativistic effects are secondary. This analysis is conducted within the framework of the Schwarzschild metric, under the approximation that the inflow is stationary, spherically symmetric, and supersonic, closely resembling pressure-free radial infall.
+\begin{equation}
+ds^{2}=\left(1-\frac{r_g}{r}\right)c^{2}\,dt^{2}-\left(1-\frac{r_g}{r}\right)^{-1}\!dr^{2}-r^{2}\bigl(d\theta^{2}+\sin^{2}\!\theta\,d\phi^{2}\bigr),
+\label{eq:schw}
+\end{equation}
+For matter with vanishing angular momentum initiating from rest at infinity, the four–velocity components are given by the well-known free-fall solution, derived from the integrals of motion and the normalization condition $u^{\mu}u_{\mu}=1$:
+\begin{equation}
+u^{t}=\left(1-\frac{r_g}{r}\right)^{-1},\qquad
+u^{r}=-\sqrt{\frac{r_g}{r}},\qquad
+u_{t}=1.
+\label{eq:ufree}
+\end{equation}
+
+To estimate the stationary magnetic field configuration, we invoke the principle of equipartition. This principle posits a balance between the energy density of the magnetic field and the kinetic energy density of the infalling matter. The covariant, general form of this condition for a predominantly radial field and flow is expressed through the energy-momentum tensor:
+\begin{equation}
+\frac{B^{2}(r)}{4\pi}\;\simeq\;\rho\,c^{2}\,u^{2}(r).
+\label{eq:equip_general}
+\end{equation}
+The continuity equation for the rest-mass density, $\nabla_{\mu}(\rho u^{\mu})=0$, yields the accretion rate, which is a conserved quantity:
+\begin{equation}
+\dot M \;=\;-4\pi r^{2}\rho\,u^{r}\,,
+\qquad\Rightarrow\qquad
+\rho(r)=\frac{\dot M}{4\pi r^{2}\,|u^{r}|}\,.
+\label{eq:continuity}
+\end{equation}
+To incorporate the potential moderating effect of magnetic pressure, which can decelerate the inflow, the radial component of the four-velocity is expressed as a fraction $\varepsilon \le 1$ of the canonical free-fall value:
+\begin{equation}
+u^{r}=-\varepsilon\,c\sqrt{\frac{r_g}{r}}\;.
+\label{eq:ur_eps}
+\end{equation}
+Here, $\varepsilon = 1$ corresponds to unimpeded free fall, while $\varepsilon < 1$ signifies a flow retarded by magnetic back-reaction. The equipartition condition \eqref{eq:equip_general} can be formulated equivalently in terms of the physical (orthonormal) components of the fields, which often yield a more transparent physical interpretation. Noting that $B_{r}B^{r}=g_{rr}(B^{r})^{2}$ and $u_{r}u^{r}=g_{rr}(u^{r})^{2}$, and defining the physical radial field component as $\mathcal{B}_{r}\equiv\sqrt{g_{rr}}\,B^{r}$, the condition simplifies to:
+\begin{equation}
+\frac{\mathcal{B}_{r}^{2}}{4\pi}\;=\;\rho\,c^{2}\,(u^{r})^{2}.
+\label{eq:equip_phys}
+\end{equation}
+
+Substituting the expressions for the density \eqref{eq:continuity} and the radial velocity \eqref{eq:ur_eps} into equation \eqref{eq:equip_phys} allows us to solve for the magnetic field strength:
+\begin{equation}
+B_r^2(r) = \frac{\dot{M}}{r^2 u(r)} 
+= \frac{\dot{M}}{r^2 \left( \varepsilon c \sqrt{\tfrac{r_g}{r}} \right)} 
+= \dot{M} \, \varepsilon \, c \, \frac{r_g^{1/2}}{r^{5/2}}.
+\label{eq:Br2_result}
+\end{equation}
+
+Taking the square root gives the final, correct expression for the physical radial magnetic field:
+\begin{equation}
+\boxed{
+	B_r(r) = \sqrt{\dot{M} \, \varepsilon \, c} \, \frac{r_g^{1/4}}{r^{5/4}}
+}
+\label{eq:Br_scaling}
+\end{equation}
+
+In summary, equations \eqref{eq:Br2_result} and \eqref{eq:Br_scaling} represent the stationary equipartition estimate for the magnetic field within a Schwarzschild spacetime, derived under the assumption of a radial flow pattern. The fundamental inputs to this model are the free-fall four-velocity profile \eqref{eq:ufree} and the covariant equipartition ansatz \eqref{eq:equip_general}. This result provides a foundational scaling law against which more complex, time-dependent numerical simulations can be compared.
+
+
+\subsection{Pseudo-Newtonian Formulation}
+
+To facilitate a more tractable analysis while retaining key relativistic behaviors—such as the existence of an innermost stable orbit—we employ a pseudo-Newtonian framework. The gravitational potential is modeled according to the Paczyński–Wiita prescription:
+\begin{equation}
+\Phi_{\rm PW}(r) \;=\; -\,\frac{GM}{r - r_g}\,,
+\qquad \text{where} \quad r_g \equiv \frac{2GM}{c^2}.
+\label{eq:phiPW}
+\end{equation}
+This potential accurately reproduces the location of the marginally stable orbit for a Schwarzschild black hole. For pressure-free radial infall commencing from rest at infinity, the square of the free-fall velocity is derived from energy conservation and expressing this in terms of the gravitational radius and the dimensionless variable $x \equiv r_g / r$ yields:
+\begin{equation}
+\frac{1}{2}v_{\rm ff}^{2} + \Phi_{\rm PW}(r) = 0
+\quad \Longrightarrow \quad
+v_{\rm ff}^{2}(r) \;=\; -2\Phi_{\rm PW}(r) = 2\,\frac{GM}{r - r_g}.
+\label{eq:vffPW}
+\end{equation}
+\vspace{-1cm}
+\begin{equation}
+v_{\rm ff}^{2}(r) \;=\; c^{2}\,\frac{r_g}{r - r_g} \;=\; c^{2}\,\frac{x}{1 - x},
+\label{eq:vffPW_simplified}
+\end{equation}
+
+To incorporate the potential decelerating effect of magnetic pressure, we parameterize the actual inflow velocity as a fixed fraction $\varepsilon \le 1$ of the free-fall velocity. Where, $\varepsilon = 1$ corresponds to unimpeded ballistic infall. With the  governing equation for stationary, spherically symmetric accretion flow is mass conservation:
+\begin{equation}
+v(r) \;=\; \varepsilon\,v_{\rm ff}(r) = \varepsilon\,c\left(\frac{x}{1 - x}\right)^{1/2}.
+\label{eq:v_epsPW}
+\end{equation}
+\vspace{-1cm}
+\begin{equation}
+\dot{M} \;=\; 4\pi r^2\,\rho(r)\,v(r),
+\label{eq:massconsPW}
+\end{equation}
+\vspace{-1cm}
+\begin{equation}
+\rho(r) \;=\; \frac{\dot{M}}{4\pi r^2\,v(r)} 
+= \frac{\dot{M}}{4\pi r^2\,\varepsilon c}\left(\frac{1 - x}{x}\right)^{1/2}.
+\label{eq:rhoPW}
+\end{equation}
+
+where $\dot{M}$ is the constant accretion rate. Solving for the mass density $\rho(r)$ gives its corresponding values. Within this non-relativistic framework, the condition for equipartition between the magnetic energy density and pressure is given as follows. Using these expression for density \eqref{eq:rhoPW} and velocity \eqref{eq:v_epsPW} into this equipartition condition yields the scaling for the magnetic field: 
+\begin{equation}
+\frac{B^2}{8\pi} \;\simeq\; \frac{1}{2}\,\rho\,v^2,
+\quad\Longrightarrow\quad
+B_{\rm eq}^2(r) \;=\; 4\pi\,\rho(r)\,v^2(r).
+\label{eq:eqpPW_def}
+\end{equation}
+\vspace{-1cm}
+\begin{align}
+B_{\rm eq,PW}^2(r) 
+&= 4\pi \left[ \frac{\dot{M}}{4\pi r^2\,\varepsilon c} 
+\left(\frac{1 - x}{x}\right)^{1/2} \right] 
+\left[ \varepsilon^2 c^2 \left(\frac{x}{1 - x}\right) \right] \notag \\
+&= \frac{\dot{M}\,\varepsilon c}{r^2} 
+\left(\frac{x}{1 - x}\right)^{1/2}.
+\label{eq:Beq2PW}
+\end{align}
+Taking the square root provides the final expression for the equipartition field strength in the Paczyński–Wiita potential:
+\begin{equation}
+\boxed{%
+	B_{\rm eq,PW}(r)
+	= \frac{\sqrt{\dot{M}\,\varepsilon c}}{r}\,
+	\left(\frac{x}{1 - x}\right)^{1/4}
+	= \frac{\sqrt{\dot{M}\,\varepsilon c}}{r}\,
+	\left(\frac{r_g}{r - r_g}\right)^{1/4}
+}
+\label{eq:BeqPW}
+\end{equation}
+
+The radial dependence of the equipartition field \eqref{eq:BeqPW} exhibits two instructive limits. In the far-field limit ($r \gg r_g$, $x \ll 1$), the factor $(1 - x)^{-1/4} \approx 1$, and the field scales as:
+\begin{equation}
+B_{\rm eq,PW}(r) \;\sim\; \frac{\sqrt{\dot{M}\,\varepsilon c}}{r} \, x^{1/4} 
+= \sqrt{\dot{M}\,\varepsilon c}\;r_g^{1/4}\;r^{-5/4}.
+\end{equation}
+This reproduces the familiar Newtonian scaling $B_{\rm eq} \propto r^{-5/4}$ at large radii, confirming the pseudo-Newtonian model’s consistency with the Schwarzschild case. Near the inner boundary ($r \to r_g^+$, $x \to 1^-$), the inflow velocity diverges, yielding a steeper scaling
+\begin{equation}
+B_{\rm eq,PW} \propto \frac{(r - r_g)^{-1/4}}{r}
+\end{equation}
+Due to the stronger gravitational acceleration in the Paczyński–Wiita (PW) potential. This behavior applies equally to isotropic, chaotic fields ($\langle B^2\rangle^{1/2}$) or the coherent radial component $B_r$. At large radii ($x \ll 1$), both fields converge to the $r^{-5/4}$ law. Closer to $r_g$, the PW field grows faster due to enhanced inflow acceleration:
+\begin{equation}
+\frac{B_{\rm eq,PW}}{B_{\rm eq,N}} = (1 - x)^{-1/4},
+\end{equation}
+
+\subsection{Reissner--Nordström Spacetime}
+\vspace{-.5cm}
+
+To estimate the stationary, spherically symmetric equipartition magnetic field in the Reissner--Nordström (RN) spacetime, we follow an approach analogous to the Schwarzschild case. We assume that the inflow is approximately stationary, radial, and supersonic (close to pressure-free infall), with magnetic back-reaction reducing the inflow speed by a factor $\varepsilon \leq 1$ relative to the canonical free-fall value. The line element of the Reissner--Nordström spacetime, describing the geometry outside a charged, non-rotating black hole, is given by
+\begin{equation}
+ds^2 = -f(r)c^2 dt^2 + \frac{dr^2}{f(r)} + r^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right),
+\end{equation}
+Where the metric function is $f(r)$, $M$ is the black hole mass, $q$ its charge, and $r_g$ the Schwarzschild radius. For purely radial motion, the four-velocity is $u^r$. With $\varepsilon$ accounts for the reduction due to magnetic pressure and the dimensionless variables $x \equiv r_g/r$ and $\kappa \equiv q^2/r_g^2$.
+\[
+u^r = -\varepsilon c \sqrt{\tfrac{r_g}{r} - \tfrac{q^2}{r^2}},
+\]
+\vspace{-1cm}
+\begin{equation}
+f(r) = 1 - \frac{r_g}{r} + \frac{q^2}{r^2}, 
+\qquad r_g = \frac{2GM}{c^2}.
+\end{equation}
+\vspace{-1cm}
+\[
+u^r = -\varepsilon c \sqrt{x(1 - \kappa x)}.
+\]
+
+The conservation of mass flux in spherical symmetry can be written as $\dot{M} = -4\pi r^2 \rho\, u^r,$. Where $\dot{M}$ is the mass accretion rate, $\rho$ the density, and $u^r$ the radial four-velocity.  
+From this relation, the corresponding radial density profile is obtained as
+\begin{equation}
+\rho(r) = \frac{\dot{M}}{4\pi r^2 |u^r|}.
+\end{equation}
+
+To estimate the magnetic field strength in the inflow, we adopt the equipartition assumption, which states that the magnetic energy density is comparable to the kinetic energy density of the accreting matter as measured by a static local observer: ${B^2}/{8\pi} = {1}/{2}\rho v^2$. Where $\rho$ is the mass density and $v = |u^r|$ is the physical inflow speed. Substituting the radial velocity in the Reissner--Nordström spacetime, the condition becomes
+\begin{equation}
+\frac{B^2}{8\pi} = \frac{1}{2}\rho\,\varepsilon^2 c^2
+\left(\frac{r_g}{r} - \frac{q^2}{r^2}\right)
+\;\Rightarrow\;
+B^2 = 4\pi \rho\, \varepsilon^2 c^2 
+\left(\frac{r_g}{r} - \frac{q^2}{r^2}\right).
+\end{equation}
+
+
+Using the continuity equation, $\dot{M} = -4\pi r^2 \rho u^r$, the density profile is 
+$\rho(r) = \tfrac{\dot{M}}{4\pi r^2 |u^r|}$. Substituting into the above relation yields
+\begin{equation}
+B^2 = 4\pi \left(\frac{\dot{M}}{4\pi r^2 \varepsilon c \sqrt{\tfrac{r_g}{r} - \tfrac{q^2}{r^2}}}\right)
+\varepsilon^2 c^2 \left(\frac{r_g}{r} - \frac{q^2}{r^2}\right)
+= \frac{\dot{M}\,\varepsilon c}{r^2}
+\sqrt{\frac{r_g}{r} - \frac{q^2}{r^2}}.
+\end{equation}
+
+
+Introducing the dimensionless variables $x = r_g/r$ and $\kappa = q^2/r_g^2$, where $\kappa = q^2/r_g^2$ characterizes the charge contribution and $x = r_g/r$ is the compactified radial coordinate. The equipartition magnetic field strength is:
+
+%$\frac{r_g}{r} - \frac{q^2}{r^2} = x - \kappa x^2 = x(1 - \kappa x).$
+\vspace{-1cm}
+
+\begin{equation}
+B^2 = \dot{M}\,\varepsilon c \,\frac{r_g^{1/2}}{r^{5/2}} \sqrt{1 - \kappa x},
+\end{equation}
+\vspace{-1cm}
+\begin{equation}
+\boxed{\,
+	\mathcal{B}_{r}(r) 
+	= \bigl(\dot{M}\,\varepsilon\,c\bigr)^{1/2} 
+	\frac{r_g^{1/4}}{r^{5/4}} \,
+	\bigl(1 - \kappa x\bigr)^{1/4}\,},
+\end{equation}
+
+
+
+In the weak-field regime $x \ll 1$, we may expand $(1 - \kappa x)^{1/4} \simeq 1 - {\kappa x}/{4} + \mathcal{O}(\kappa^2 x^2)$. Therefore,
+\begin{equation}
+\mathcal{B}_{r}(r) \simeq 
+\bigl(\dot{M}\,\varepsilon\,c\bigr)^{1/2}
+\frac{r_g^{1/4}}{r^{5/4}}
+\left(1 - \frac{\kappa x}{4}\right)
+= \bigl(\dot{M}\,\varepsilon\,c\bigr)^{1/2}
+\frac{r_g^{1/4}}{r^{5/4}}
+\left(1 - \frac{q^2}{4 r_g r}\right).
+\end{equation}
+
+The multiplicative factor $(1 - \kappa x)^{1/4}$ weakens the equipartition field relative to the Schwarzschild case, reflecting the reduced gravitational acceleration caused by electrostatic repulsion. The expansion is valid for $r \gg r_g$ and small charge parameter $\kappa \ll 1$. For highly charged or near-horizon regions, the full expression must be used. The result requires $r_g/r - q^2/r^2 \geq 0$, i.e.\ $r \gtrsim q^2/r_g$, and thus applies only outside the RN horizon(s).
+
+Hence, the equipartition magnetic field in Reissner--Nordström spacetime is
+\begin{equation}
+\boxed{\mathcal{B}_{r}(r) 
+	= \left(\dot{M}\,\varepsilon\,c\right)^{1/2}
+	\frac{r_g^{1/4}}{r^{5/4}}
+	\left(1 - \frac{q^2}{r_g r}\right)^{1/4}}
+\end{equation}
+which smoothly reduces to the Schwarzschild result in the neutral limit $q \to 0$.
+
+\section{Derivation of dimensionless radial velocities}
+\label{sec:dimless_velocities}
+
+In this section we derive and compare dimensionless expressions for the radial infall velocity of a test particle released from rest at infinity in three spherically symmetric models: (i) Reissner--Nordström (general relativistic, charged), (ii) Schwarzschild/Newtonian, and (iii) the Paczy\'nski--Wiita pseudo-Newtonian potential. All expressions are written in terms of the dimensionless radius
+\(y = \frac{r}{r_g}, \qquad r_g \equiv \frac{2GM}{c^2},\)
+and the dimensionless charge parameter
+\(q = \frac{Q}{r_g}.\)
+Throughout we use \(c\) for the speed of light and adopt the sign convention that negative radial velocity denotes inward motion.
+
+\subsection{Reissner--Nordström (RN) spacetime}
+\label{sec:rn_velocity}
+
+The Reissner--Nordström line element for a static, spherically symmetric mass \(M\) with charge \(Q\) is
+\[
+ds^2 = f(r)c^2 dt^2 - \frac{dr^2}{f(r)} - r^2\bigl(d\theta^2+\sin^2\theta\,d\phi^2\bigr),
+\]
+where the metric function may be written in dimensionless form as
+\[
+f(r)=1-\frac{r_g}{r}+\frac{Q^2}{r^2}
+= 1 - \frac{1}{y} + \frac{q^2}{y^2}.
+\]
+
+Restricting to purely radial motion and introducing the dimensionless coordinate \(y=r/r_g\), the line element reduces to
+\[
+ds^2 = f(y)c^2 dt^2 - \frac{r_g^2}{f(y)}\,dy^2.
+\]
+Time-translation symmetry yields a conserved specific energy,
+\[
+E = -g_{tt}\,u^t = f(y)c^2\frac{dt}{d\tau},
+\]
+where \(\tau\) is the particle’s proper time and \(u^\mu = dx^\mu/d\tau\) the four-velocity. For a particle released from rest at spatial infinity we set \(E=c^2\), hence
+\[
+\frac{dt}{d\tau}=\frac{1}{f(y)}.
+\]
+
+The normalization condition for a timelike four-velocity,
+\[
+g_{\mu\nu}u^\mu u^\nu = c^2,
+\]
+gives (with \(u^\theta=u^\phi=0\))
+\[
+f(y)c^2\!\left(\frac{dt}{d\tau}\right)^2 - \frac{r_g^2}{f(y)}\!\left(\frac{dy}{d\tau}\right)^2 = c^2.
+\]
+Substituting \(\dfrac{dt}{d\tau}=1/f(y)\) and rearranging yields
+\[
+\left(\frac{dr}{d\tau}\right)^2
+= c^2\!\left(\frac{1}{y} - \frac{q^2}{y^2}\right),
+\]
+where we used \(dr/d\tau = r_g\,dy/d\tau\). Choosing the negative root for inward motion,
+\[
+\frac{dr}{d\tau} = -c\,\sqrt{\frac{1}{y} - \frac{q^2}{y^2}}.
+\]
+
+We therefore define the dimensionless radial speed (measured with respect to proper time) as
+\begin{equation}
+\boxed{\;
+	\frac{v}{c} \equiv \frac{1}{c}\frac{dr}{d\tau}
+	= -\sqrt{\frac{1}{y} - \frac{q^2}{y^2}}
+	\;}\qquad\text{(Reissner--Nordström).}
+\label{eq:rn_v}
+\end{equation}
+
+Equation~\eqref{eq:rn_v} gives the magnitude of the radial rate of change of the Schwarzschild radial coordinate with respect to the particle’s proper time. Equivalently, it equals the radial component of the four-velocity normalized by \(c\). A local static observer who projects the particle 4-velocity onto an orthonormal frame will measure a locally identical magnitude for the radial speed (up to trivial frame factors); the key point is that \eqref{eq:rn_v} is a proper-time speed rather than a coordinate speed \(dr/dt\) as seen by a distant observer.
+
+The expression under the square root is nonnegative when
+\[
+\frac{1}{y} - \frac{q^2}{y^2} \ge 0 \quad\Longrightarrow\quad y \ge q^2.
+\]
+Physically admissible free-fall trajectories observed outside the outer horizon must also satisfy \(y\ge y_+\), where \(y_+\equiv r_+/r_g\) and
+\[
+r_\pm = \frac{r_g}{2}\Bigl(1 \pm \sqrt{\,1-4q^2\,}\Bigr)
+\]
+are the RN horizons (real horizons exist for \(q\le 1/2\)). In practice the outer horizon location \(y_+\) is more restrictive than the algebraic bound \(y\ge q^2\); for physically relevant (non-naked) RN geometries one must therefore restrict to \(y\ge y_+\).
+
+\subsection{Schwarzschild and Newtonian limits}
+\label{sec:schw_newt_limit}
+
+Setting \(q=0\) in \eqref{eq:rn_v} recovers the Schwarzschild free-fall proper speed,
+\[
+\frac{v}{c} = -\sqrt{\frac{1}{y}}.
+\]
+This expression coincides (in the weak-field region) with the Newtonian free–fall speed when written in the same dimensionless variables. In the Newtonian derivation, energy conservation for a particle released from rest at infinity gives
+\[
+\frac{1}{2}v^2 = \frac{GM}{r},
+\qquad \Rightarrow \qquad
+v = \sqrt{\frac{2GM}{r}}.
+\]
+Using \(r_g=2GM/c^2\) and \(y=r/r_g\) leads to the dimensionless Newtonian form
+\[
+\boxed{\;\frac{v}{c} = \frac{1}{\sqrt{y}}\;\;(\text{Newtonian / Schwarzschild, }q=0)\;}
+\]
+which matches the \(q=0\) limit of the RN expression above.
+
+\subsection{Paczy\'nski--Wiita pseudo-Newtonian potential}
+\label{sec:pw_velocity}
+
+The Paczy\'nski--Wiita (PW) potential is a useful pseudo-Newtonian approximation that mimics some strong-field orbital properties while remaining Newtonian in its time coordinate. The PW potential is
+\[
+\Phi_{\rm PW}(r) = -\frac{GM}{r-r_g}.
+\]
+From energy conservation for infall from rest at infinity,
+\[
+\frac{1}{2}v^2 + \Phi_{\rm PW}(r) = 0
+\quad\Rightarrow\quad
+v = \sqrt{\frac{2GM}{r-r_g}}.
+\]
+Expressed in dimensionless form with \(y=r/r_g\),
+\begin{equation}
+\boxed{\;
+	\frac{v}{c} = \sqrt{\frac{1}{y-1}}
+	\;\;(\text{Paczy\'nski--Wiita})
+	\;}
+\label{eq:pw_v}
+\end{equation}
+which explicitly diverges as \(y\to 1\) (i.e. \(r\to r_g^+\)). This divergence reflects the PW potential’s pole at \(r=r_g\) and the fact that PW uses Newtonian coordinate time; it is therefore a coordinate-time artifact rather than an indication of a superluminal locally measured speed.
+
+
+\section{Derivation of Magnetic Field Components}
+\subsection{In Schwarzschild spacetime}
+	\vspace{-.5cm}
+Let us suppose that the energy of the magnetic field is less than the gravitational
+energy of the gas. In such a case we would find the motion of the
+gas, without taking into account the effects of the magnetic field, and then obtain the field from the 'freezing' equation. Let us consider the freezing-in condition of the magnetic field in a relativistic plasma, where the magnetic field is frozen into a fluid with 4-velocity $u^i$. We consider spherically symmetric, stationary accretion flow with 4-velocity  moving in a space-time with metric $g_{ik}$. The field evolution is governed by the equation:
+\begin{equation}
+\partial_k \left( \sqrt{-g} (B^i u^k - B^k u^i) \right) = 0,
+\end{equation}
+where $g=\det(g_{ik})$, and $B^i$ is the four-vector of the magnetic field. 
+The magnetic field is frozen into the plasma (infinite conductivity) and is purely poloidal:
+$
+B^i = \bigl(B^0,\,B^r,\,B^{\theta},\,0\bigr).
+$
+The governing equation are maxwell equation in curved space time, Infinity conductivity in co-moving frame, and magnetic field in 4-vector field. The equation came from antisymmetric combination of the magnetic field and 4-velocity. This four-vector is related to the electromagnetic field tensor $F_{ik}$ by:
+\begin{equation}
+B^i = \frac{1}{2} \epsilon^{iklm} u_k F_{lm}, \quad \text{with } B^i u_i = 0.
+\end{equation}
+Where $\epsilon^{iklm}$ is levi-civita tensor and $u_k$ is 4-vector velocity. We consider a spherically symmetric stationary accretion flow $u^i = (u^0, u^r, 0, 0),$ with an initially poloidal magnetic field $B^i = (B^0, B^r, B^\theta, 0).$ Magnetic field is purely spatial in the rest frame of the fluid, So the  Radial component conservation and 		Tangential component conservation are.
+\begin{align}
+\frac{d}{dt} \left( \sqrt{-g}\, u^0 B^r \right) &= 0, \\
+\frac{d}{dt} \left( \sqrt{-g}\, u^r B^\theta \right) &= 0 .
+\end{align}
+
+
+The characteristic equation along streamlines (with $dr/dt = u^r/u^0$):
+\begin{equation}
+\label{eq:5}
+\frac{d}{dt} = \frac{\partial}{\partial t} +  \frac{u^r}{u^0} \frac{\partial}{\partial r}.
+\end{equation}
+We now specify the metric to be the Schwarzschild spacetime:
+\begin{equation}
+ds^2 = \left( 1 - \frac{r_g}{r} \right) c^2 dt^2 
+- \left( 1 - \frac{r_g}{r} \right)^{-1} dr^2 
+- r^2 \left( d\theta^2 + \sin^2\theta \, d\phi^2 \right),
+\label{eq:schwarzschild} \tag{7}
+\end{equation}
+where $r_g = 2GM/c^2$ is the gravitational radius.
+
+For radial free fall, the ratio of the four-velocity components is given by $u^r/u^0 = v^r = -\sqrt{2GM/r} = -\sqrt{r_g/r}$, where $r_g = 2GM/c^2$ is the gravitational radius, with $c=1$.
+For free-fall from rest at infinity in this metric %\citep{LandauLifshitz1967,Michel1972},
+the four–velocity components are:
+\begin{equation}
+u^0 = \left( 1 - \frac{r_g}{r} \right)^{-1}, 
+\quad u^r = -\sqrt{\frac{r_g}{r}}, 
+\quad u_0 = 1.
+\label{eq:freefall_u} \tag{9}
+\end{equation}	
+	For the Schwarzschild metric, substituting $\sqrt{-g} = r^2 \sin\theta$ and $u_0 = 1$ gives $\tfrac{d}{dt}(r^2 \sin\theta \, B^r) = 0$, which implies that $r^2 B^r$ is conserved along fluid trajectories; for the radial component, this leads to the corresponding partial differential equation.
+	\begin{equation}
+	\frac{\partial}{\partial t} (r^2 B^r) + \left(-\sqrt{\frac{r_g}{r}}\right) \frac{\partial}{\partial r} (r^2 B^r) = 0
+	\end{equation}
+	
+	From the first characteristic equation, we find the fluid trajectory:
+	\[
+	dt = -\sqrt{\frac{r}{r_g}} \, dr ,
+	\]
+	\[
+	\int_0^t dt = -\frac{1}{\sqrt{r_g}} \int_{r_0}^r \sqrt{r} \, dr ,
+	\]
+	\[
+	t = -\frac{1}{\sqrt{r_g}} \cdot \frac{2}{3} \left( r^{3/2} - r_0^{3/2} \right) 
+	= \frac{2}{3\sqrt{r_g}} \left( r_0^{3/2} - r^{3/2} \right) .
+	\]
+	
+	Solving for $r_0$:
+	\[
+	r_0^{3/2} = r^{3/2} + \frac{3}{2} \sqrt{r_g} \, t .
+	\]
+	
+	Using the flux conservation $r^2 B^r = r_0^2 B^r_0$ and the initial condition $B^r_0 = B_0 \cos\theta$, we obtain the radial field component:
+	\begin{equation}
+	\boxed{ \;
+		B^r(r, t) = B_0 \cos\theta \left( 1 + \frac{3}{2} \frac{\sqrt{r_g}\, t}{r^{3/2}} \right)^{4/3}
+		\;}
+	\end{equation}
+	
+	For the angular component $B^\theta$, a similar approach yields:
+	\begin{equation}
+	\boxed{ \;
+		B^\theta(r, t) = -B_0 \sin\theta \left( 1 + \frac{3}{2} \frac{\sqrt{r_g}\, t}{r^{3/2}} \right)^{2/3}
+		\;}
+	\end{equation}
+	
+	For a toroidal component $B^\phi$, if present initially as $B^\phi_0 = B_0 f(\theta)$, the evolution follows:
+	\begin{equation}
+	\boxed{ \;
+		B^\phi(r, t)	= B_0 f(\theta) \left( 1 + \frac{3}{2} \frac{\sqrt{r_g}\, t}{r^{3/2}} \right)^{2/3}
+		\;}
+	\end{equation}
+	
+	These results demonstrate the amplification of magnetic field components during radial infall due to gravitational compression, with the radial component strengthening as $(r_0/r)^2$ and the angular components as $(r_0/r)$.
+
+
+		
+		\subsection{Reissner--Nordström (RN) spacetime}
+		
+		The \textit{Reissner--Nordström (RN) metric} describes the static, spherically symmetric solution to Einstein's field equations in the presence of an electromagnetic field. It represents the spacetime geometry outside a charged, non-rotating black hole. The line element is given by
+		\begin{equation}
+		ds^2 = -f(r)c^2dt^2 + \frac{dr^2}{f(r)} + r^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right),
+		\end{equation}
+		where the metric function \( f(r) \) takes the form
+		\begin{equation}
+		f(r) = 1 - \frac{r_g}{r} + \frac{Q^2}{r^2},
+		\qquad
+		r_g = \frac{2GM}{c^2}.
+		\end{equation}
+		Here, $M$ is the black hole mass, $Q$ its charge, and $r_g$ the Schwarzschild radius. The function \( f(r) \) encodes the combined effects of gravitational attraction and electrostatic repulsion. The term \( -r_g/r \) corresponds to the gravitational potential of mass $ M $, while \( +Q^2/r^2 \) represents the contribution from the electromagnetic field energy associated with the charge $ Q $. The metric reduces to the Schwarzschild form when $ Q = 0 $.
+		
+		We now consider the evolution of magnetic fields in the Reissner--Nordström (RN) geometry for a plasma element undergoing radial free fall from rest at infinity. The motion is described by the four-velocity components
+		\begin{equation}
+		u^0 = \frac{1}{f(r)}, 
+		\qquad 
+		u^r = -\sqrt{\frac{r_g}{r} - \frac{Q^2}{r^2}}, 
+		\qquad 
+		u_0 = 1.
+		\end{equation}
+		
+		The magnetic field evolution follows from the flux-freezing condition of ideal magnetohydrodynamics (MHD), and assuming an axisymmetric, purely poloidal magnetic field of the form $ B^i = (B^0, B^r, B^\theta, 0) $, the conservation equations for the field components simplify to
+		\begin{equation}
+		\partial_k \left( \sqrt{-g}\, (B^i u^k - B^k u^i) \right) = 0,
+		\end{equation}
+		\begin{align}
+		\frac{d}{dt} \left( \sqrt{-g}\, u^0 B^r \right) &= 0, \label{eq:Br_conserve_RN}\\
+		\frac{d}{dt} \left( \sqrt{-g}\, u^r B^\theta \right) &= 0, \label{eq:Btheta_conserve_RN}
+		\end{align}
+		where the Lagrangian time derivative is defined as
+		\begin{equation}
+		\frac{d}{dt} = \frac{\partial}{\partial t} + \frac{u^r}{u^0}\frac{\partial}{\partial r}.
+		\end{equation}
+		
+		Using $ \sqrt{-g} = r^2 \sin\theta $ and $ u_0 = 1 $, equation~\eqref{eq:Br_conserve_RN} reduces to $ \frac{d}{dt}\left( r^2 B^r \right) = 0 $, which implies conservation of the magnetic flux through spherical shells. The trajectory of a freely falling element is obtained from the characteristic equation
+		\begin{equation}
+		\frac{dr}{dt} = \frac{u^r}{u^0} = -f(r) \sqrt{\frac{r_g}{r} - \frac{Q^2}{r^2}}.
+		\end{equation}
+		
+		Introducing dimensionless variables $ x = r/r_g $, $ q = Q/r_g $, and $ \tau = c t / r_g $, this becomes
+		\begin{equation}
+		\frac{dx}{d\tau} = -f(x)\sqrt{\frac{1}{x} - \frac{q^2}{x^2}}, 
+		\qquad 
+		f(x) = 1 - \frac{1}{x} + \frac{q^2}{x^2}.
+		\end{equation}
+		
+		The coordinate time for radial free-fall from initial position $ r_0 $ to $ r $ is given by the integral:
+		\begin{equation}
+		\boxed{
+			ct = r_g^{-\tfrac{1}{2}}
+			\int_{r_0}^{r}
+			\frac{r^{1/2}\, dr}{
+				\left(1 - \dfrac{r_g}{r} + q^2 \dfrac{r_g^2}{r^2}\right)
+				\sqrt{1 - q^2 \dfrac{r_g}{r}}
+		}}.
+		\end{equation}
+		
+		From the flux conservation law $ r^2 B^r = r_0^2 B_0^r $ and the initial condition $ B_0^r = B_0 \cos\theta $, we obtain
+		\begin{equation}
+		\boxed{
+			B^r(r,t) = B_0 \cos\theta \left( \frac{r_0}{r} \right)^2.
+		}
+		\end{equation}
+		
+		From the conservation of the angular component, equation~\eqref{eq:Btheta_conserve_RN}, we have 
+		$ \frac{d}{dt}( r^2 u^r B^\theta ) = 0 $. 
+		Applying the initial condition $ B_0^\theta = -B_0 \sin\theta $ gives 
+		$ B^\theta(r,t) = -B_0 \sin\theta \left( \frac{r_0}{r} \right) \frac{u^r(r_0)}{u^r(r)} $. 
+		Using $ u^r = -\sqrt{\frac{r_g}{r} - \frac{Q^2}{r^2}} $, we finally obtain
+		\begin{equation}
+		\boxed{
+			B^\theta(r,t) = -B_0 \sin\theta \left( \frac{r_0}{r} \right)
+			\frac{\sqrt{\frac{r_g}{r_0} - \frac{Q^2}{r_0^2}}}{\sqrt{\frac{r_g}{r} - \frac{Q^2}{r^2}}}.
+		}
+		\end{equation}
+		
+		If an initial toroidal component exists, $ B_0^\phi = B_0 f(\theta) $, its evolution follows the same scaling as the angular component:
+		\begin{equation}
+		\boxed{
+			B^\phi(r,t) = B_0 f(\theta) \left( \frac{r_0}{r} \right)
+			\frac{\sqrt{\frac{r_g}{r_0} - \frac{Q^2}{r_0^2}}}{\sqrt{\frac{r_g}{r} - \frac{Q^2}{r^2}}}.
+		}
+		\end{equation}
+		
+		This formulation provides the complete time-dependent evolution of magnetic field components for plasma freely falling in Reissner-Nordström spacetime, with the time coordinate determined by the integral relation between $ r $ and $ r_0 $.
+		
+
+	
+	\subsection{Reissner--Nordström (RN) spacetime}
+
+To derive the explicit time-dependent magnetic field components in Reissner-Nordström spacetime using the radial free-fall relation, we begin with the coordinate time integral for radial free-fall. As in 2.1.4 The initial position \(x_0\) is determined implicitly by the coordinate time integral:
+\begin{equation}
+	ct = r_g \int_{x_0}^{x} \frac{dx}{x^{5/2} \left(1 - x + q^2 x^2\right) \sqrt{1 - q^2 x}}
+\end{equation}
+In terms of r we can transform the equation in:
+\begin{equation}
+\boxed{
+	ct = r_g^{-\tfrac{1}{2}}
+	\int_{r_0}^{r}
+	\frac{r^{1/2}\, dr}{
+		\left(1 - \dfrac{r_g}{r} + q^2 \dfrac{r_g^2}{r^2}\right)
+		\sqrt{1 - q^2 \dfrac{r_g}{r}}
+}}
+\end{equation}
+
+The \textit{Reissner--Nordström (RN) metric} describes the static, spherically symmetric solution to Einstein’s field equations in the presence of an electromagnetic field. It represents the spacetime geometry outside a charged, non-rotating black hole. The line element is given by
+\begin{equation}
+ds^2 = -f(r)c^2dt^2 + \frac{dr^2}{f(r)} + r^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right),
+\end{equation}
+where the metric function \( f(r) \) takes the form
+\begin{equation}
+f(r) = 1 - \frac{r_g}{r} + \frac{Q^2}{r^2},
+\qquad
+r_g = \frac{2GM}{c^2}.
+\end{equation}
+Here, $M$ is the black hole mass, $Q$ its charge, and $r_g$ the Schwarzschild radius. The function \( f(r) \) encodes the combined effects of gravitational attraction and electrostatic repulsion. The term \( -r_g/r \) corresponds to the gravitational potential of mass \( M \), while \( +Q^2/r^2 \) represents the contribution from the electromagnetic field energy associated with the charge \( Q \). The metric reduces to the Schwarzschild form when \( Q = 0 \).
+
+We now consider the evolution of magnetic fields in the Reissner--Nordström (RN) geometry for a plasma element undergoing radial free fall from rest at infinity. The motion is described by the four-velocity components
+\begin{equation}
+u^0 = \frac{1}{f(r)}, 
+\qquad 
+u^r = -\sqrt{\frac{r_g}{r} - \frac{Q^2}{r^2}}, 
+\qquad 
+u_0 = 1,
+\end{equation}
+The magnetic field evolution follows from the flux-freezing condition of ideal magnetohydrodynamics (MHD), and assuming an axisymmetric, purely poloidal magnetic field of the form \( B^i = (B^0, B^r, B^\theta, 0) \), the conservation equations for the field components simplifies.
+\begin{equation}
+\partial_k \left( \sqrt{-g}\, (B^i u^k - B^k u^i) \right) = 0,
+\end{equation}
+\begin{align}
+\frac{d}{dt} \left( \sqrt{-g}\, u^0 B^r \right) &= 0, \label{eq:Br_conserve}\\
+\frac{d}{dt} \left( \sqrt{-g}\, u^r B^\theta \right) &= 0, \label{eq:Btheta_conserve}
+\end{align}
+where the Lagrangian time derivative is defined as
+\begin{equation}
+\frac{d}{dt} = \frac{\partial}{\partial t} + \frac{u^r}{u^0}\frac{\partial}{\partial r}.
+\end{equation}
+
+
+
+
+Using \( \sqrt{-g} = r^2 \sin\theta \) and \( u_0 = 1   \), equation~\eqref{eq:Br_conserve} reduces to \(\frac{d}{dt}\left( r^2 B^r \right) = 0,\)
+which implies conservation of the magnetic flux through spherical shells.  The trajectory of a freely falling element is obtained from the characteristic equation.
+\begin{equation}
+\frac{dr}{dt} = \frac{u^r}{u^0} = -f(r) \sqrt{\frac{r_g}{r} - \frac{Q^2}{r^2}}.
+\end{equation}
+Introducing dimensionless variables \( x = r/r_g \), \( q = Q/r_g \), and \( \tau = c t / r_g \), this becomes
+\begin{equation}
+\frac{dx}{d\tau} = -f(x)\sqrt{\frac{1}{x} - \frac{q^2}{x^2}}, 
+\qquad 
+f(x) = 1 - \frac{1}{x} + \frac{q^2}{x^2}.
+\end{equation}
+\noindent
+From the flux conservation law \( r^2 B^r = r_0^2 B_0^r \) and the initial condition \( B_0^r = B_0 \cos\theta \), we obtain
+\begin{equation}
+\boxed{
+	B^r(r,t) = B_0 \cos\theta \left( \frac{r_0}{r} \right)^2.
+}
+\end{equation}
+
+From the conservation of the angular component, equation~\eqref{eq:Btheta_conserve}, we have 
+\( \frac{d}{dt}( r^2 u^r B^\theta ) = 0 \). 
+Applying the initial condition \( B_0^\theta = -B_0 \sin\theta \) gives 
+\( B^\theta(r,t) = -B_0 \sin\theta \left( \frac{r_0}{r} \right) \frac{u^r(r_0)}{u^r(r)} \). 
+Using \( u^r = -\sqrt{\frac{r_g}{r} - \frac{Q^2}{r^2}} \), we finally obtain.
+\begin{equation}
+\boxed{
+	B^\theta(r,t) = -B_0 \sin\theta \left( \frac{r_0}{r} \right)
+	\frac{\sqrt{\frac{r_g}{r_0} - \frac{Q^2}{r_0^2}}}{\sqrt{\frac{r_g}{r} - \frac{Q^2}{r^2}}}.
+}
+\end{equation}
+
+
+If an initial toroidal component exists, \( B_0^\phi = B_0 f(\theta) \), its evolution follows the same scaling as the angular component:
+\begin{equation}
+\boxed{
+	B^\phi(r,t) = B_0 f(\theta) \left( \frac{r_0}{r} \right)
+	\frac{\sqrt{\frac{r_g}{r_0} - \frac{Q^2}{r_0^2}}}{\sqrt{\frac{r_g}{r} - \frac{Q^2}{r^2}}}.
+}
+\end{equation}
+
+
+
+
+\chapter{Result and Discussion}
+\vspace{-.5cm}
+\section{Comparative study of radial free-fall}
+\label{sec:ff_comparison}
+\vspace{-.5cm}
+This section presents a direct, quantitative comparison of three radial free-fall formulations commonly used in accretion and strong-gravity studies: (i) the Newtonian free-fall model, (ii) the Paczy\'nski--Wiita (PW) pseudo-Newtonian approximation, and (iii) the Reissner--Nordström (RN) general relativistic solution for a charged, non-rotating mass. 
+
+The comparison is performed in dimensionless variables using the gravitational radius \(r_g\) and the dimensionless inverse radius \(x = r_g/r\). For the comparative study of radial free fall curves are computed for a common label \(r_0 = 20\,r_g\) (hence \(x_0 = 0.05\)); where relevant, the RN charge parameter is set to \(q\equiv Q/r_g = 0.3\). The three primary diagnostics are (1) the coordinate time accumulated as the particle moves inward, shown as \(ct/r_g\) vs \(r/r_g\) (Figure~\ref{fig:ct_vs_r}); (2) the coordinate infall speed \(|dr/dt|/c\) as a function of radius (Figure~\ref{fig:v_vs_r}); and (3) the fractional deviation of model speeds relative to the Newtonian reference (Figure~\ref{fig:frac_diff}).
+
+
+For the Newtonian and PW cases we used the closed-form, dimensionless expressions
+\[
+\frac{ct}{r_g} = \frac{2}{3}\bigl(x_0^{-3/2} - x^{-3/2}\bigr),
+\qquad
+\frac{ct}{r_g} = \frac{2}{3}\!\left[\left(\frac{1-x_0}{x_0}\right)^{3/2} - \left(\frac{1-x}{x}\right)^{3/2}\right]
+\]
+For Reissner--Nordström we numerically evaluated the integral
+\[
+\frac{ct}{r_g} = \int_{x_0}^{x}\frac{dx'}{x'^{5/2}(1-x'+q^2x'^2)\sqrt{1-q^2x'}} ,
+\]
+which correctly accounts for the combined gravitational and electrostatic contributions to the lapse and radial motion. The coordinate speeds \(|dr/dt|/c\) shown in Figure~\ref{fig:v_vs_r} are computed consistently from each model’s defining relation. Numerical integration was performed pointwise on a radial grid spanning \(r/r_g\in[1.01,\,20]\) with denser sampling close to \(r=r_g\) to resolve the strong-field behavior.
+
+
+Figure~\ref{fig:ct_vs_r} displays \(ct/r_g\) as a function of the instantaneous radius \(r/r_g\) for the three models - Newtonian free-fall model, the Paczy\'nski--Wiita (PW) pseudo-Newtonian approximation, and  the Reissner--Nordström (RN) general relativistic solution for a charged, non-rotating mass. The corresponding values of Figure~\ref{fig:ct_vs_r} are displayed in Table ~\ref{tab:ct_comparison}. 
+
+
+% ===== Table 1: Coordinate time comparison =====
+\begin{table}[ht]
+	\centering
+	\caption[Coordinate time \(ct/r_g\) required to fall from \(r_0=20\,r_g\) down to radius \(r\)]{Coordinate time \(ct/r_g\) required to fall from \(r_0=20\,r_g\) down to radius \(r\). Values in the table are dimensionless and those are computed for three models: Newtonian, Paczy\'nski--Wiita (PW), and Reissner--Nordström (RN) with \(q=0.3\).}
+	\label{tab:ct_comparison}
+	\begin{tabular}{@{}lccc@{}}
+		\toprule
+		$r/r_g$ & Newtonian: $ct/r_g$ & PW: $ct/r_g$ & RN ($q=0.3$): $ct/r_g$ \\
+		\midrule
+		1.02   & 58.942 & 55.211 & 69.247 \\
+		1.10   & 58.858 & 55.191 & 68.597 \\
+		2.00   & 57.750 & 54.551 & 65.354 \\
+		10.00  & 38.621 & 37.283 & 41.557 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+
+
+
+% Figures (replace paths if needed)
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.95\textwidth]{Section1/ct_vs_r_three_models.png}
+	\caption[Coordinate time \(ct/r_g\) as a function of radius \(r/r_g\) for Newtonian, Paczy\'nski--Wiita and Reissner--Nordström (\(q=0.3\)) free fall]{Coordinate time \(ct/r_g\) as a function of radius \(r/r_g\) for Newtonian, Paczy\'nski--Wiita and Reissner--Nordström (\(q=0.3\)) free fall.  Values in the x and y coordinates  are dimensionless and those are computed for three models with different lines for different models.}
+	\label{fig:ct_vs_r}
+\end{figure}
+
+
+At large radii (\(r\gtrsim 10\,r_g\)) all curves nearly coincide, reflecting the shared Newtonian limit. Approaching the horizon, qualitative differences emerge: the RN model with \(q=0.3\) shows systematically larger values of \(ct/r_g\) at fixed \(r\) than either the PW or Newtonian predictions-i.e., an observer at infinity would infer a longer coordinate time for the RN infall to reach a given radius (see Table ~\ref{tab:ct_comparison}). As a concrete example, at \(r=1.02\,r_g\) the computed dimensionless times are:
+\[
+\frac{ct}{r_g}\bigg|_{\rm Newtonian}\approx 5.89\times 10^{1},
+\]
+\[
+\frac{ct}{r_g}\bigg|_{\rm PW}\approx 5.52\times 10^{1},
+\]
+\[
+\frac{ct}{r_g}\bigg|_{\rm RN}\approx 6.92\times 10^{1}.
+\]
+
+In the above instantaneous screen-values of dimensionless times with respect to radius \(r=1.02\,r_g\), the deviation in nature of graph is seen between different models. This ordering indicates that coordinate-time predictions are sensitive to the chosen potential: the RN geometry (which contains GR time-dilation and electrostatic terms) predicts a larger coordinate time than the simpler PW approximation and the Newtonian model in the strong-field region. This nature is consistent with other radius representing the dimensionless times with respect to that radius (see Table \ref{tab:ct_comparison}).
+
+
+Furthermore, to understand the different nature of these models absolute coordinate velocity \(|dr/dt|/c\) as a function of radius is plotted. Figure~\ref{fig:v_vs_r} shows the absolute coordinate velocity \(|dr/dt|/c\) as a function of radius on log–log axes. In the weak field, Newtonian scaling \(|dr/dt|/c\propto (r/r_g)^{-1/2}\) holds and all models converge. Near \(r\sim r_g\), however, the three models behave very differently:
+
+% ===== Table 2: Coordinate speed comparison =====
+\begin{table}[ht]
+	\centering
+	\caption[Coordinate infall speed magnitude \(|dr/dt|/c\) at the same radii for the three models - Neatonian, Paczy\'nski--Wiita and RN ($q=0.3$)]{Coordinate infall speed magnitude \(|dr/dt|/c\) at the same radii for the three models - Neatonian, Paczy\'nski--Wiita and RN ($q=0.3$). The representation of radius is dimensionless with the consideration of \(r_g\). Note PW diverges near \(r\to r_g\) because of the pole at \(r=r_g\).}
+	\label{tab:v_comparison} 
+	\begin{tabular}{@{}lccc@{}}
+		\toprule
+		$r/r_g$ & Newtonian: $|dr/dt|/c$ & PW: $|dr/dt|/c$ & RN ($q=0.3$): $|dr/dt|/c$ \\
+		\midrule
+		1.02   & 0.990 & 7.098 & 0.100 \\
+		1.10   & 0.953 & 3.145 & 0.152 \\
+		2.00   & 0.708 & 1.003 & 0.361 \\
+		10.00  & 0.317 & 0.334 & 0.284 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.95\textwidth]{Section1/v_vs_r_three_models.png}
+	\caption[Coordinate infall speed \(|dr/dt|/c\) vs dimensionless radius \(r/r_g\) for the three models - Neatonian, Paczy\'nski--Wiita and RN]{Coordinate infall speed \(|dr/dt|/c\) vs dimensionless radius \(r/r_g\) for the three models - Neatonian, Paczy\'nski--Wiita and RN. Coridinate speed and Radius are in log-log scale for better representation . The Paczy\'nski--Wiita speed diverges at \(r=r_g\) because of the potential pole.}
+	\label{fig:v_vs_r}
+\end{figure}
+
+
+
+\begin{itemize}
+	\item The Newtonian speed remains finite and follows the classical \(r^{-1/2}\) extrapolation.
+	\item The Paczy\'nski–Wiita prediction diverges as \(r\to r_g\); this divergence is a direct consequence of the PW potential’s pole at \(r=r_g\). Because PW uses Newtonian coordinate time, that model can yield superluminal coordinate speeds.
+	
+	
+	\item The RN curve shows a strong suppression of the coordinate speed close to the horizon when compared to Newtonian and PW. For example, at \(r=1.02\,r_g\) we obtain \(|dr/dt|/c\approx 0.99\) (Newtonian), \(\approx 7.10\) (PW, unphysical divergence in coordinate time), and \(\approx 0.10\) (RN). The RN suppression traces to the \(Q^2/r^2\) term which reduces the effective inward acceleration at small radii.
+\end{itemize}
+
+Crucially, the Schwarzschild/RN coordinate velocity tends to zero as \(r\) approaches the outer horizon (as seen by a distant observer), while proper speeds measured in the infaller’s local frame remain finite. This distinction between coordinate and proper quantities underpins many of the apparent paradoxes of horizon physics. As a concrete example for velocity tends to zero as \(r\) approaches the outer horizon at \(r=10\,r_g\) the computed dimensionless velocity are:
+\[
+\frac{|dr/dt|}{c}\bigg|_{\rm Newtonian}\approx 0.317,
+\]
+\[
+\frac{|dr/dt|}{c}\bigg|_{\rm PW}\approx 0.334,
+\]
+\[
+\frac{|dr/dt|}{c}\bigg|_{\rm RN}\approx 0.284.
+\] 
+
+
+For the values of dimensionless velocities in other places of radius  \(r\) which is in dimensionless form see Table ~\ref{tab:v_comparison}. The table shows values for Newtonian: $|dr/dt|/c$, PW: $|dr/dt|/c$, and RN ($q=0.3$) $|dr/dt|/c$ model.
+
+
+
+
+% add to preamble if not already present:
+% \usepackage{booktabs}
+% Remember to \usepackage{booktabs} in the preamble.
+\begin{table}[h]
+	\centering
+	\caption[Proper and coordinate radial speeds, rounded to three significant figures]{Proper and coordinate radial speeds, rounded to three significant figures. The first entry in each $q$-column is the proper speed $|v|/c=\sqrt{1/y - q^2/y^2}$ (magnitude of $dr/d\tau$); the second entry is the coordinate speed $|dr/dt|/c$.}
+	\label{tab:vel_table}
+	\begin{tabular}{@{} l
+			cc  cc  cc  cc @{}}
+		\toprule
+		$y=r/r_g$ &
+		\multicolumn{2}{c}{($q=0.00$)} &
+		\multicolumn{2}{c}{($q=0.20$)} &
+		\multicolumn{2}{c}{($q=0.40$)} &
+		\multicolumn{2}{c}{($q=0.49$)} \\
+		\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+		&
+		$|v|/c$ & $|dr/dt|/c$ &
+		$|v|/c$ & $|dr/dt|/c$ &
+		$|v|/c$ & $|dr/dt|/c$ &
+		$|v|/c$ & $|dr/dt|/c$ \\
+		\midrule
+		1.02  & 0.990 & 0.0194 & 0.971 & 0.0563 & 0.909 & 0.158 & 0.866 & 0.217 \\
+		1.10  & 0.953 & 0.0867 & 0.936 & 0.116  & 0.881 & 0.197 & 0.843 & 0.244 \\
+		2.00  & 0.707 & 0.354  & 0.700 & 0.357  & 0.678 & 0.366 & 0.663 & 0.371 \\
+		10.00 & 0.316 & 0.285  & 0.316 & 0.284  & 0.314 & 0.283 & 0.312 & 0.282 \\
+		\bottomrule
+	\end{tabular}
+	\vspace{2pt}
+	
+	{\raggedright\footnotesize Notes: All values are rounded to three significant figures. Proper speed $|v|/c$ is the magnitude of $dr/d\tau$; coordinate speed $|dr/dt|/c$ uses Schwarzschild coordinate time.\par}
+\end{table}
+
+
+
+The nature of free-fall velocity in Reissner–Nordstrom spacetime is dependent on the charge we consider for analysis. For example: see Figure ~\ref{fig:ct_vs_r}. Does the different in charge changes the nature of free-fall velocity is a question. Table~\ref{tab:vel_table} summarizes the proper and coordinate radial speeds for a particle released from rest at infinity in Reissner–Nordstrom spacetime, evaluated at four representative radii \(y\equiv r/r_g=\{1.02,\,1.10,\,2.0,\,10.0\}\) and for four values of the dimensionless charge parameter \(q\equiv Q/r_g=\{0.00,\,0.20,\,0.40,\,0.49\}\). The two speed measures shown are
+\[
+\text{(i) proper speed:}\qquad \frac{|v|}{c}=\sqrt{\frac{1}{y}-\frac{q^2}{y^2}} \quad\text{(magnitude of }dr/d\tau),
+\]
+\[
+\text{(ii) coordinate speed:}\qquad \frac{|dr/dt|}{c} = \sqrt{\frac{1}{y}-\frac{q^2}{y^2}}\;\bigl(1-\frac{1}{y}+\frac{q^2}{y^2}\bigr),
+\]
+
+
+The numerical values in the Table \ref{tab:vel_table} exhibit two clear and physically intuitive trends which are explained following:
+\begin{enumerate}
+	\item Proper speed decreases with increasing charge at fixed radius.
+	For every fixed \(y\) the proper speed \(|v|/c\) falls as \(q\) increases: e.g. at \(y=1.02\)
+	\(|v|/c\) decreases from \(0.990\) (for \(q=0\)) to \(0.866\) (for \(q=0.49\)). This behaviour is a direct consequence of the repulsive \(+Q^2/r^2\) term in the RN energy balance: the electric contribution partially counteracts the gravitational attraction, so the magnitude of the inward proper velocity is reduced for larger \(q\) at a given coordinate radius.
+	\item Coordinate speed near the horizon increases with charge (for these parameter values).In contrast to the proper speed, the coordinate speed \(|dr/dt|/c\) at small radii (e.g.\ \(y=1.02\) and \(1.10\)) grows with \(q\):
+	for \(y=1.02\) the table shows \(|dr/dt|/c \approx 0.019\) for \(q=0\) but \(|dr/dt|/c \approx 0.217\) for \(q=0.49\).This, at first sight, counterintuitive trend follows from the product structure of the coordinate velocity, \(|dr/dt| = |dr/d\tau|\, f(y)\).Increasing \(q\) reduces \(|dr/d\tau|\) but simultaneously increases \(f(y)\) at fixed \(y\) (because of the positive \(q^2/y^2\) term).
+	Near \(y\sim 1\) the relative increase in \(f\) can outweigh the reduction in \(|dr/d\tau|\), producing a larger coordinate speed for higher \(q\).
+	By contrast, for large \(y\) the metric factor \(f\) approaches unity and the coordinate and proper speeds converge toward the Newtonian behaviour.
+	
+\end{enumerate}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.9\textwidth]{Section1/v_rn_vs_r_multiple_q.png}
+	\caption[Variation of the normalized radial velocity $\frac{dr}{dt}/c$ with $r/r_g$ for different charge parameters $q$ in the Reissner--Nordström spacetime]{Variation of the normalized radial velocity $\frac{dr}{dt}/c$ with $r/r_g$ for different charge parameters $q$ in the Reissner--Nordström spacetime. The plot illustrates how increasing charge modifies the infall rate of matter compared to the Schwarzschild case.}
+	\label{fig:drdt_comparison}
+\end{figure}
+	Moreover the trends of the numerical values flows Weak-field convergence. At \(y=10\) the proper speeds for all \(q\) are nearly identical (\(\approx 0.316\)) and the coordinate speeds differ only at the third decimal place. This confirms the expected recovery of Newtonian scaling \(v/c \sim 1/\sqrt{y}\) at large radii. At \(y=2.0\) the proper speed values are already substantially below unity (0.63--0.71) and the coordinate speeds are close to their Newtonian extrapolation (\(\approx 0.35\)). The effect of charge is noticeable but moderate at this radius.
+	
+	
+
+
+\begin{table}[h!]
+	\centering
+	\caption[Fractional deviation of coordinate infall speeds in the Paczyński--Wiita and Reissner--Nordström geometries relative to the Newtonian case]{Fractional deviation of coordinate infall speeds in the Paczyński--Wiita and Reissner--Nordström geometries relative to the Newtonian case for different dimensionless radii $r/r_g$. The charge parameter for Reissner--Nordström geometries is set to $q=0.3$.}
+	\label{tab:frac_dev_velocity}
+	\begin{tabular}{cccccc}
+		\hline
+		$r/r_g$ & $|dr/dt|_{\rm Newt}/c$ & $|dr/dt|_{\rm PW}/c$ & $|dr/dt|_{\rm RN}(q=0.3)/c$ & $\frac{\Delta v_{\rm PW}}{v_{\rm Newt}}$ & $\frac{\Delta v_{\rm RN}}{v_{\rm Newt}}$ \\
+		\hline
+		1.02 &  0.990148 &  7.071068 &  0.100325 &  6.141428 & -0.898677 \\
+		1.10 &  0.953463 &  3.162278 &  0.151012 &  2.316625 & -0.841617 \\
+		1.50 &  0.816497 &  1.414214 &  0.295539 &  0.732051 & -0.638040 \\
+		2.00 &  0.707107 &  1.000000 &  0.361055 &  0.414214 & -0.489392 \\
+		3.00 &  0.577350 &  0.707107 &  0.384769 &  0.224745 & -0.333561 \\
+		5.00 &  0.447214 &  0.500000 &  0.356132 &  0.118034 & -0.203665 \\
+		10.00 &  0.316228 &  0.333333 &  0.283605 &  0.054093 & -0.103163 \\
+		20.00 &  0.223607 &  0.229416 &  0.211998 &  0.025978 & -0.051915 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+
+
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.95\textwidth]{Section1/frac_diff_vs_r.png}
+	\caption[Fractional deviation of the PW and RN coordinate in-fall speeds relative to the Newtonian reference]{Fractional deviation of the PW and RN coordinate in-fall speeds relative to the Newtonian reference, \((v_{\rm model}-v_{\rm Newt})/v_{\rm Newt}\). The radius in x - coordinate is in dimensionless form ($r/r_g$) in log scaling and the y - coordinate represent fractional difference.}
+	\label{fig:frac_diff}
+\end{figure}
+
+
+
+
+
+Addition to that we evaluate the quantify model departures from the Newtonian reference in Table \ref{tab:frac_dev_velocity}. To quantify model departures from the Newtonian reference we show fractional differences,
+\(\Delta\equiv (v_{\rm model}-v_{\rm Newt})/v_{\rm Newt}\), in Figure~\ref{fig:frac_diff}. 
+
+The PW model exhibits a large positive fractional excess near the horizon (reflecting the PW pole), while the RN model shows negative deviations (i.e., slower speeds than Newtonian) in the strong field and converges to zero at large radii. This panel compactly summarizes the region and magnitude of disagreement among the models: PW overestimates coordinate speeds close to \(r_g\), while RN underestimates them relative to Newtonian expectations.
+
+
+These comparisons emphasize two important lessons for modeling accretion and infall:
+\begin{enumerate}
+	\item \textit{Coordinate choice matters.} The PW approximation is valuable because it mimics certain conservative dynamical features of black hole potentials (e.g., the locations of marginally bound and marginally stable orbits) while remaining simple to implement. However, because PW is Newtonian in its time coordinate it cannot reproduce GR coordinate-time dilation; consequently, PW may produce misleading coordinate-time and coordinate-velocity behaviour near the horizon. Any timing or observational inference that depends on the distant observer’s \(t\) must therefore be handled with caution when using PW.
+	\item \textit{Physical effects of charge.} The RN term \(Q^2/r^2\) produces a repulsive correction to the net inward acceleration, slowing both proper and coordinate infall near the center. For non-negligible charge (here illustrated with \(q=0.3\)), the RN model predicts appreciably longer coordinate times and lower coordinate speeds than Newtonian or PW models—effects that would matter for light-travel time calculations, redshift estimates, and timing of transient signatures close to the horizon.
+\end{enumerate}
+
+
+Two physical lessons should be emphasized. First, \emph{proper} and \emph{coordinate} speeds carry different operational meanings: \(|v|/c\) computed from \(dr/d\tau\) is the local, physically measured radial rate (up to frame-projection conventions), while \(|dr/dt|\) is the rate of change of the Schwarzschild radial coordinate as seen in Schwarzschild coordinate time \(t\) (the time of a distant static observer). Near a horizon these two quantities can behave very differently: proper speeds remain finite there while coordinate speeds measured in Schwarzschild time vanish (for Schwarzschild \(q=0\)) or vary nontrivially in RN due to the modified metric function \(f(y)\). Second, numerical trends that appear counter-intuitive (e.g. coordinate speed increasing with charge) are fully explained once the analytic dependence \(dr/dt = f(y)\,dr/d\tau\) is taken into account.
+
+
+
+\section{Equipartition Magnetic Field}
+
+Equipartition refers to a physical condition in which various forms of energy present in a plasma system - such as magnetic, kinetic, and thermal energies - are approximately equal in magnitude. In astrophysical contexts, this concept is often invoked to describe systems that have reached a quasi-stable or energetically balanced state, where no single form of energy overwhelmingly dominates the others. The equipartition condition implies that the magnetic field strength adjusts to a value such that the magnetic energy density is comparable to the kinetic and thermal energy densities of the particles in the plasma. This balance plays a crucial role in governing the dynamics, stability, and emission characteristics of many astrophysical environments, including accretion disks, jets, and interstellar media. Achieving or approaching equipartition can also be an indicator of efficient energy conversion processes, such as turbulence or magnetic reconnection, that redistribute energy among different physical components of the system.
+
+The equipartition magnetic field $B(r)$ is computed using the following relations for different spacetimes:
+\begin{equation*}
+B_{\text{Schw}}(r) = \sqrt{\dot{M} \, \epsilon \, c} \; \frac{r_g^{1/4}}{r^{5/4}},
+\end{equation*}
+\begin{equation*}
+B_{\text{PW}}(r) = \frac{\sqrt{\dot{M} \, \epsilon \, c}}{r}
+\left( \frac{r_g / r}{1 - r_g / r} \right)^{1/4},
+\end{equation*}
+\begin{equation*}
+B_{\text{RN}}(r) = \sqrt{\dot{M} \, \epsilon \, c} \;
+\frac{r_g^{1/4}}{r^{5/4}}
+\left( 1 - \kappa \, \frac{r_g}{r} \right)^{1/4},
+\quad \text{where } \kappa = \left( \frac{q}{r_g} \right)^{2}.
+\end{equation*}
+
+Here, $r_g = \dfrac{2GM}{c^2}$ is the Schwarzschild radius, $\dot{M}$ denotes the mass accretion rate, $\epsilon$ represents the velocity scaling parameter, $q$ is the charge of the black hole, and $c$ is the speed of light. The term $\kappa$ quantifies the contribution of charge to the spacetime curvature. These relations were used to compute the magnetic field profiles shown in Figure~\ref{fig:Beq_comparison}.
+
+
+
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.85\textwidth]{Section2/equipartition_comparison.png}
+	\caption[Comparison of equipartition magnetic field strength]{Comparison of equipartition magnetic field strength \(B_r(r)\) for Newtonian, Paczyński-Wiita, and Reissner-Nordström ( \(q=0.6 r_g\)) spacetimes. All curves use normalized parameters \(\dot{M}=1\), \(\varepsilon=1\), \(c=1\), \(r_g=1\). The Paczyński-Wiita field diverges near \(r_g\), while the Reissner-Nordström field is weaker due to electrostatic repulsion for the dimensionless radius $r/r_g$.}
+	\label{fig:Beq_comparison}
+\end{figure}
+
+
+\begin{table}[h!]
+	\centering
+	\caption[Equipartition magnetic field strengths]{Equipartition magnetic field strengths $B_{\rm eq}$ at selected radii $r/r_g$ for a black hole of mass $M_{\rm BH} = 10 M_\odot$ with accretion efficiency $\epsilon=1.0$. The table compares the Schwarzschild ($B_{\rm Schw}$), Pseudo--Newtonian ($B_{\rm PW}$), and Reissner--Nordström ($B_{\rm RN}$) geometries.}
+	\label{tab:field_strengths}
+	\begin{tabular}{cccccccc}
+		\hline
+		$r/r_g$ & $r$ (cm) & $B_{\rm Schw}$ (G) & $B_{\rm PW}$ (G) & $B_{\rm RN}$ (G)  \\
+		\hline
+		2 & $5.91e+06$ & $2.92e+07$ & $3.47e+07$  & $2.88e+07$ &  \\
+		5 & $1.48e+07$ & $9.28e+06$ & $9.82e+06$  & $9.24e+06$ &  \\
+		10 & $2.95e+07$ & $3.90e+06$ & $4.01e+06$ & $3.89e+06$ &  \\
+		20 & $5.91e+07$ & $1.64e+06$ & $1.66e+06$ & $1.64e+06$ &  \\
+		50 & $1.48e+08$ & $5.22e+05$ & $5.25e+05$ & $5.22e+05$ & \\
+		100 & $2.95e+08$ & $2.20e+05$ & $2.20e+05$ & $2.19e+05$ & \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=\textwidth]{Section2/magnetic_filed_lines.png}
+	\caption[Magnetic field line structures]{Magnetic field line structures obtained under three different potentials: 
+		(a) Newtonian, 
+		(b) Pseudo-Newtonian (Paczyński--Wiita), and 
+		(c) Reissner--Nordström with charge parameter $q = 0.2 r_g$. 
+		The streamlines represent the direction of the magnetic field in the equatorial plane, while the central black circle represents the black hole horizon.}
+	\label{fig:magnetic_field_lines}
+\end{figure}
+
+
+
+The analysis assumes typical active galactic nucleus (AGN) parameters, considering a black hole of mass \( M = 10\,M_{\odot} = 1.99 \times 10^{34}\,\mathrm{g} \), corresponding to a Schwarzschild radius of \( r_g = 2.95 \times 10^{6}\,\mathrm{cm} \). The Eddington accretion rate is taken as \( \dot{M}_{\mathrm{Edd}} = 1.40 \times 10^{19}\,\mathrm{g\,s^{-1}} \), while the actual accretion rate is assumed to be \( \dot{M} = 0.1\,\dot{M}_{\mathrm{Edd}} = 1.40 \times 10^{18}\,\mathrm{g\,s^{-1}} \). The velocity parameter is set to \( \varepsilon = 1 \), representing the case of unimpeded free fall. The structure of magnetic field lines are shown in Figure  \ref{fig:magnetic_field_lines} under three different models. 	The streamlines represent the direction of the magnetic field in the equatorial plane, while the central black circle represents the black hole horizon.
+
+
+
+From Figure \ref{fig:Beq_comparison}, the pseudo-Newtonian (Paczyński - Wiita) potential closely reproduces the Schwarzschild field behavior at large radii (\( r \gg r_g \)), with both exhibiting the characteristic \( r^{-5/4} \) dependence. However, in the strong-field regime, noticeable deviations arise. At \( r = 10\,r_g \), the ratio of the pseudo-Newtonian to Schwarzschild magnetic field strengths is \( B_{\mathrm{PW}}/B_{\mathrm{Schw}} = 1.183 \), increasing to \( 1.412 \) at \( r = 5\,r_g \). As the radius approaches the gravitational radius (\( r \to r_g^{+} \)), this ratio diverges (\( B_{\mathrm{PW}}/B_{\mathrm{Schw}} \to \infty \)). This divergence reflects the enhanced effective gravitational acceleration in the pseudo-Newtonian potential near the event horizon, implying that stronger magnetic fields are required to maintain equipartition with the increasingly dominant kinetic energy density (see Table \ref{tab:field_strengths}).
+
+
+In contrast, the presence of electric charge in the Reissner--Nordström (RN) geometry systematically reduces the equipartition magnetic field strength through the multiplicative correction factor \( (1 - \kappa x)^{1/4} \), where \( \kappa \) represents the normalized charge parameter and \( x = r_g / r \)(see Table \ref{tab:field_strengths}). This modification illustrates how charge weakens the effective gravitational potential, leading to lower infall velocities and correspondingly weaker magnetic field intensities in the inner accretion region. The field suppression increases with both charge parameter $\kappa$ and proximity to the black hole, reaching approximately 10\% reduction for $\kappa = 0.8$ at $r = 10\,r_g$. The parameter $\varepsilon$, representing magnetic back-reaction effects, scales the field strength as $B \propto \sqrt{\varepsilon}$ while preserving the radial dependence. This universal scaling applies across all spacetime geometries investigated.
+
+
+\begin{table}[h!]
+	\centering
+	\caption[Equipartition magnetic fields $B_{\rm eq}$ computed at selected radial distances]{Equipartition magnetic fields $B_{\rm eq}$ computed at selected radial distances for two representative values of the efficiency parameter $\epsilon$. The columns compare results for the Schwarzschild ($B_{\rm Schw}$), Pseudo--Newtonian ($B_{\rm PW}$), and Reissner--Nordström ($B_{\rm RN}$) geometries. The magnetic field values illustrate how spacetime geometry and accretion efficiency influence the strength of equipartition magnetic fields in the vicinity of a black hole.}
+	\label{tab:epsilon_table}
+	\begin{tabular}{c c c c c c c c}
+		\hline
+		$r/r_g$ & $r$ (cm) & \multicolumn{3}{c}{$\epsilon=0.5$} & \multicolumn{3}{c}{$\epsilon=1.0$} \\
+		\cline{3-5} \cline{6-8}
+		& & $B_{\rm Schw}$ (G) & $B_{\rm PW}$ (G) & $B_{\rm RN}$ (G) & $B_{\rm Schw}$ (G) & $B_{\rm PW}$ (G) & $B_{\rm RN}$ (G) \\
+		\hline
+		2 & 5.91e+06 & 2.06e+07 & 2.45e+07 & 2.06e+07 & 2.92e+07 & 3.47e+07 & 2.92e+07 \\
+		5 & 1.48e+07 & 6.56e+06 & 6.94e+06 & 6.56e+06 & 9.28e+06 & 9.82e+06 & 9.28e+06 \\
+		10 & 2.95e+07 & 2.76e+06 & 2.83e+06 & 2.76e+06 & 3.90e+06 & 4.01e+06 & 3.90e+06 \\
+		20 & 5.91e+07 & 1.16e+06 & 1.18e+06 & 1.16e+06 & 1.64e+06 & 1.66e+06 & 1.64e+06 \\
+		50 & 1.48e+08 & 3.69e+05 & 3.71e+05 & 3.69e+05 & 5.22e+05 & 5.25e+05 & 5.22e+05 \\
+		100 & 2.95e+08 & 1.55e+05 & 1.56e+05 & 1.55e+05 & 2.20e+05 & 2.20e+05 & 2.20e+05 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+
+
+
+\begin{figure}[h!]
+	\includegraphics[width=.85\textwidth]{enhancement_factor.png}
+	\caption[Magnetic field enhancement factor of Pseudo--Newtonian]{Magnetic field enhancement factor of Pseudo--Newtonian (Paczyński--Wiita) potential to that in the Schwarzschild spacetime $B_{\mathrm{PW}}/B_{\mathrm{Schw}}$ versus radius in dimensionless form $r/r_g$ , showing field amplification near the inner region and convergence at large radii.}
+	\label{fig:enh}
+\end{figure}
+
+
+
+\begin{figure}[h!]
+	\includegraphics[width=.85\textwidth]{RN_reduction_factor.png}
+	\caption[Magnetic field reduction factor in the Reissner--Nordström geometry]{Magnetic field reduction factor in the Reissner--Nordström geometry with respect to Schwarzschild spacetime $B_{\mathrm{RN}}/B_{\mathrm{Schw}}$ as a function of dimensionless radius $r/r_g$ for various charge ratios $Q/M$, indicating field suppression with increasing charge.}
+	\label{fig:red}
+\end{figure}
+
+
+The numerical analysis reveals several key insights. In the strong-field region (\( r < 10\,r_g \)), pseudo-Newtonian models underestimate magnetic field strengths, underscoring the importance of general relativistic treatments. The presence of charge (\( \kappa \)) suppresses the equipartition field, with maximal reduction as \( \kappa \to 1 \) as seen in Table \ref{tab:epsilon_table}. The velocity parameter \( \varepsilon \) offers a simple means to describe magnetic pressure effects, useful for modeling magnetically arrested flows. The obtained field strengths (\( 10^4\text{--}10^7\,\mathrm{G} \)) within \( 2\text{--}100\,r_g \) align with AGN observations and are sufficient to power relativistic jets. Overall, these results provide a quantitative basis for interpreting simulations of magnetized accretion and developing improved models including turbulence, angular momentum transport, and time-dependent magnetic evolution.
+
+\begin{table}[htbp]
+	\centering
+	\caption[Enhancement and Reduction Factors of the Equipartition Magnetic Field for Different Spacetimes]{Enhancement and Reduction Factors of the Equipartition Magnetic Field for Different Spacetimes. 
+		The enhancement factor ($B_{\mathrm{PW}}/B_{\mathrm{Schw}}$) represents the ratio of the equipartition magnetic field in the Pseudo--Newtonian (Paczyński--Wiita) potential to that in the Schwarzschild spacetime, 
+		while the reduction factor ($B_{\mathrm{RN}}/B_{\mathrm{Schw}}$) shows the influence of charge parameter $q$ in the Reissner--Nordström geometry.}
+	\label{tab:enh_red_factors}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{cccccc}
+		\hline
+		$r/r_g$ & $B_{\mathrm{PW}}/B_{\mathrm{Schw}}$ & \multicolumn{4}{c}{$B_{\mathrm{RN}}/B_{\mathrm{Schw}}$ for different $q$ values} \\ 
+		\cline{3-6}
+		&  & $0.01r_g$ & $0.1r_g$ & $0.3r_g$ & $0.6r_g$ \\
+		\hline
+		1.02 & 2.672 & 0.99998 & 0.99754 & 0.97717 & 0.89688 \\
+		1.10 & 1.821 & 0.99998 & 0.99772 & 0.97889 & 0.90565 \\
+		2.00 & 1.189 & 0.99999 & 0.99875 & 0.98856 & 0.95160 \\
+		10.00 & 1.027 & 1.00000 & 0.99975 & 0.99774 & 0.99088 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+
+
+
+The results in Table~\ref{tab:enh_red_factors} indicate that the equipartition magnetic field under the Pseudo-Newtonian approximation is considerably enhanced near the horizon, with a factor of about $2.67$ at $r = 1.02\,r_g$, gradually approaching unity at larger radii (see Figure \ref{fig:enh}). Conversely, in the Reissner-Nordström spacetime, the field weakens with increasing charge parameter $q$, with the strongest reduction ($\sim 10\%$) observed for $q = 0.6\,r_g$ near the inner region (see Figure \ref{fig:red}). This demonstrates that relativistic and charge-induced corrections are significant only close to the black hole horizon. The enhanced PW field reflects the higher kinetic energy density in the inner flow, requiring a stronger magnetic field to maintain equipartition. Newtonian estimates significantly underestimate the inner-field strength, emphasizing the need for pseudo-Newtonian or relativistic treatments when modeling magnetic effects near compact objects.  
+
+
+
+These results assume spherical symmetry, a coherent radial field, and constant $\varepsilon$. Turbulence, rotation, and complex field geometry will modify the profile, and the divergence of the PW field is regulated in a full relativistic treatment. Extensions include plotting $B_{\rm eq,PW}/B_{\rm eq,N}$, varying $\varepsilon$, and studying time-dependent field growth during infall.
+
+
+\section{Dimensionless velocity}
+\label{sec:vel_comparison}
+
+
+From Section~\ref{sec:dimless_velocities}, the dimensionless radial velocities for three representative gravitational models--Reissner--Nordstr\"om (RN), Newtonian (or Schwarzschild with \(q=0\)), and Paczy\'nski--Wiita (PW)--can be expressed as:
+\[
+\begin{aligned}
+\text{RN:} &\qquad \dfrac{v}{c} = -\sqrt{\dfrac{1}{y} - \dfrac{q^2}{y^2}},\\[6pt]
+\text{Newtonian (}q=0\text{):} &\qquad \dfrac{v}{c} = -\dfrac{1}{\sqrt{y}},\\[6pt]
+\text{Paczy\'nski--Wiita:} &\qquad \dfrac{v}{c} = -\sqrt{\dfrac{1}{y-1}}.
+\end{aligned}
+\]
+
+These expressions provide compact, dimensionless forms that describe the behaviour of freely infalling matter in different gravitational potentials. The Reissner--Nordstr\"om case introduces the effect of charge through the additional \(q^2/y^2\) term, which effectively reduces the magnitude of the infall velocity for a given radius. This implies that the presence of an electric charge exerts a counteracting influence on the gravitational attraction, resulting in a slower inward motion compared to the uncharged case. The Newtonian expression, equivalent to the Schwarzschild limit (\(q=0\)), serves as a baseline model where relativistic effects are neglected; it follows the familiar inverse square-root dependence with radius, which dominates in the weak-field regime. In contrast, the Paczy\'nski--Wiita potential provides a pseudo-relativistic correction that mimics general relativistic effects within a Newtonian framework. Its divergence at \(y=1\) corresponds to an artificial horizon, representing the inner boundary of the potential well. Despite this limitation, the PW potential is extremely useful for simulating accretion dynamics and orbital energetics without invoking the full complexity of general relativity. Overall, these three formulations together capture the gradual transition from purely Newtonian motion to relativistic behaviour near compact objects, offering a convenient basis for comparing infall dynamics and for developing more comprehensive accretion flow models around black holes.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.90\textwidth]{dimensionless_velocity.png}
+	\caption[Comparison of dimensionless velocity profiles $v/c$ as a function of radius $y = r/r_g$ for three cases]{Comparison of dimensionless velocity profiles $v/c$ as a function of radius $y = r/r_g$ for three cases: Newtonian, pseudo-Newtonian, and Reissner--Nordström (with $q=0.5$). The Newtonian case shows a simple $1/\sqrt{y}$ dependence, the pseudo-Newtonian model diverges near $y=1$, and the RN case reduces the velocity due to the charge parameter.}
+	\label{fig:dimensionless_velocity}
+\end{figure}
+
+
+
+
+Figure~\ref{fig:dimensionless_velocity} illustrates the variation of the dimensionless velocity \(v/c\) as a function of the dimensionless radius \(y=r/r_g\) for the three models: Newtonian, Pseudo--Newtonian (Paczy\'nski--Wiita), and Reissner--Nordstr\"om (\(q=0.5\)). The plot clearly demonstrates how the infall velocity decreases with increasing radius and how relativistic effects become more significant in the strong-field region near the compact object. At large distances (\(y \gg 1\)), all three curves converge, indicating that the Newtonian approximation remains valid in the weak-field regime. Closer to the central mass, however, the models deviate: the PW velocity increases more rapidly due to the singular nature of its potential at \(y=1\), while the RN velocity remains lower because of the counteracting effect of the electric charge, which reduces the net gravitational pull. This behaviour emphasizes how different physical assumptions—pseudo-relativistic corrections versus inclusion of charge--manifest distinctly in the near-horizon velocity profiles.
+
+
+Several important physical interpretations can be drawn from this comparison. The plotted velocities correspond to the proper radial speeds rather than the coordinate velocity \(dr/dt\); hence, even though the proper speed remains finite near the event horizon, the coordinate velocity perceived by a distant observer tends to zero. The Paczy\'nski--Wiita potential, despite its divergence at \(y=1\), remains a valuable approximation for estimating local dynamical quantities such as orbital radii and energetics when coordinate-time effects are unimportant. In contrast, the Reissner--Nordstr\"om model introduces an additional degree of realism by accounting for black hole charge, where the \(q^2/y^2\) term effectively slows the infall. For physically realistic black holes (\(q \le 1/2\)), motion is only defined for \(y \ge y_+\), outside the outer horizon. Overall, as shown in Figure~\ref{fig:dimensionless_velocity}, the comparative behaviour of these curves highlights the transition from Newtonian motion to fully relativistic dynamics, forming a fundamental basis for the analysis of infall times, redshift factors, and accretion flow processes discussed in subsequent sections.
+
+
+
+\section{Magnetic Field Geometry in Schwarzschild and Reissner--Nordström Spacetimes}
+
+
+To examine how the presence of electric charge modifies the magnetic field structure around compact objects, we computed and compared the magnetic field components in the Schwarzschild and Reissner--Nordström (RN) geometries. Both configurations were modeled under identical horizon radii (\(r = 2M\)) to ensure a consistent spatial frame for comparison. For a charged, non-rotating (Reissner--Nordström) black hole, the spacetime metric has two horizons, \(r_\pm = M \pm \sqrt{M^2 - Q^2}\). But in this comparative work we assume one horizon same for Reissner--Nordström and schwarzschild.
+
+We considered a dipolar magnetic field in the equatorial plane for the case \(\theta = \pi/4\). In this configuration, the magnetic field components follow the standard dipole structure, but the inclination angle modifies the field strength and orientation relative to the radial direction. This choice of \(\theta = \pi/4\) allows us to investigate how an intermediate latitude affects the magnetic topology and the resulting plasma dynamics in the system. The code defines the radial (\(B_r\)) and polar (\(B_\theta\)) field components for each geometry and evaluates their radial dependence from just outside the event horizon up to \(r = 100M\). In the Reissner--Nordström case, the presence of charge (\(q \)) introduces an additional multiplicative correction factor. This factor accounts for the altered curvature of spacetime due to the charge term in the metric, thereby influencing the decay rate and relative strength of the magnetic field near the horizon.
+
+
+The structure of magnetic field lines around a black hole can be studied under the assumption of ideal magnetohydrodynamics (MHD) and flux freezing. In spherical coordinates $(r,\theta,\phi)$ with specific metric determinant, conservation of magnetic flux leads to the relations. Where $r_0$ is a reference radius, taken here as the outer edge of the disk. These relations follow from the conservation of $r^2 B_r$ and $r B_\theta$ along streamlines (see derivation in above Section).
+%\paragraph{Analysis of Magnetic Field Components:} 
+
+
+
+In this study, we analyze the evolution of the poloidal magnetic field components in both Schwarzschild and Reissner--Nordström (RN) spacetimes. The Schwarzschild field components were computed analytically using the updated scaling relations:
+\begin{align}
+	B^r_S(r, \theta, t) &= B_0 \cos\theta \left[ 1 + \frac{3}{2} \frac{\sqrt{r_g}}{r^{3/2}} t \right]^{4/3}, \\
+	B^\theta_S(r, \theta, t) &= -B_0 \sin\theta \left[ 1 + \frac{3}{2} \frac{\sqrt{r_g}}{r^{3/2}} t \right]^{2/3},
+\end{align}
+where $r$ is the radial coordinate, $\theta$ is the polar angle, $t$ is the evolution time, $B_0$ is the initial magnetic field strength, and $r_g = 2GM/c^2$ is the Schwarzschild radius.  
+
+For the RN spacetime, we employed a numerical integration method to account for the presence of charge $Q = qM$. The evolution of the magnetic field along radial lines was computed by first solving for the Lagrangian radial coordinate $r_0$ corresponding to a given Eulerian radius $r$ and time $t$:
+\begin{equation}
+t(r, r_0) = \frac{1}{\sqrt{r_g}} \int_r^{r_0} \frac{\sqrt{r'}}{(1 - r_g/r' + Q^2/r'^2)\sqrt{1 - q^2 r_g / r'}} \, dr',
+\end{equation}
+where $q = Q/M$. The radial and angular field components in RN spacetime were then calculated using:
+\begin{align}
+	B^r_{RN} &= B_0 \cos\theta \left(\frac{r_0}{r}\right)^2, \\
+	B^\theta_{RN} &= -B_0 \sin\theta \left(\frac{r_0}{r}\right) \sqrt{\frac{r_g/r_0 - Q^2/r_0^2}{r_g/r - Q^2/r^2}}.
+\end{align}
+
+ These components were subsequently converted into cylindrical coordinates $(B_R, B_Z)$ for visualization via streamplots. Figure~\ref{fig:magnetic_field_comparison_times} illustrates the evolution of the poloidal magnetic field streamlines in Schwarzschild and Reissner--Nordström geometries at three different times, $t=50M$, $100M$, and $500M$. A clear contrast emerges between the two spacetimes. In the Schwarzschild case, the field lines progressively stretch and become increasingly radial as time advances, indicating a strong temporal amplification of the radial magnetic component. For the Schwarzschild case, the field follows the standard inverse-square and inverse-linear radial dependences for \(B_r\) and \(B_\theta\), respectively. This behaviour is consistent with the rising values of the ratio $|B^{r}/B^{\theta}|$ seen in Tables~\ref{tab:magnetic_field_comparison_50M}--\ref{tab:magnetic_field_comparison_500M}. In contrast, the Reissner--Nordström field retains a nearly steady configuration across all times shown, with only minimal distortion of the initial dipolar structure. The presence of charge in the RN spacetime effectively stabilizes the magnetic field topology, preventing the time-dependent radial dominance observed in the Schwarzschild case. Overall, the visualization demonstrates how the spacetime geometry directly influences the evolution and structure of the magnetic field, with Schwarzschild exhibiting strong temporal deformation while RN remains comparatively stable.
+
+
+
+\begin{figure}[h!]
+	\centering
+	% ------------------- t = 50 M -------------------
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Section3/magnetic_field_outputs/schwarzschild_50M.png}
+		\caption{Schwarzschild, $t=50M$}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Section3/magnetic_field_outputs/rn_50M.png}
+		\caption{Reissner--Nordström, $t=50M$}
+	\end{subfigure}
+	
+	\vspace{0.5cm}
+	% ------------------- t = 100 M -------------------
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Section3/magnetic_field_outputs/schwarzschild_100M.png}
+		\caption{Schwarzschild, $t=100M$}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Section3/magnetic_field_outputs/rn_100M.png}
+		\caption{Reissner--Nordström, $t=100M$}
+	\end{subfigure}
+	
+	\vspace{0.5cm}
+	% ------------------- t = 500 M -------------------
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Section3/magnetic_field_outputs/schwarzschild_500M.png}
+		\caption{Schwarzschild, $t=500M$}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Section3/magnetic_field_outputs/rn_500M.png}
+		\caption{Reissner--Nordström, $t=500M$}
+	\end{subfigure}
+	
+	\caption[Comparison of poloidal magnetic field streamlines for Schwarzschild (left) and Reissner--Nordström (right) spacetimes at $t=50, 100, 500 M$]{Comparison of poloidal magnetic field streamlines for Schwarzschild (left) and Reissner--Nordström (right) spacetimes at $t=50, 100, 500 M$. The field lines are normalized for visualization.}
+	\label{fig:magnetic_field_comparison_times}
+\end{figure} 
+
+The results, summarized in Tables~\ref{tab:magnetic_field_comparison_50M},
+\ref{tab:magnetic_field_comparison_100M}, and
+\ref{tab:magnetic_field_comparison_500M}
+, demonstrate that the RN magnetic field components are slightly lower than their Schwarzschild counterparts for the same radial positions, due to the influence of the central charge $Q$. And data in Tables~\ref{tab:magnetic_field_comparison_50M}, \ref{tab:magnetic_field_comparison_100M}, and \ref{tab:magnetic_field_comparison_500M} show a clear and consistent behaviour of the ratio \(|B^{r}/B^{\theta}|\) as a function of radius \(r\), time \(t\), and spacetime geometry (Schwarzschild vs.\ Reissner--Nordström).
+
+First, for all times and in both spacetimes the ratio decreases monotonically with radius. For example, in the Schwarzschild case at \(t=50M\) the ratio falls from \(|B^{r}/B^{\theta}|_{S}\approx 9.18\) at \(r=2.5M\) to \(\approx 1.39\) at \(r=30M\); similarly in the RN case at \(t=50M\) it falls from \(\approx 39.64\) to \(1.00\) over the same radial range. This radial decay indicates that the radial component dominates near the compact object but the two components become comparable at large distance.
+
+Second, the time evolution differs markedly between the two spacetimes in the tables provided. The Schwarzschild ratios grow strongly with time at small radii: e.g., at \(r=2.5M\) \(|B^{r}/B^{\theta}|_{S}\) increases from \(\sim 9.18\) (at \(50M\)) to \(\sim 146.70\) (at \(100M\)) and to \(\sim 1229.87\) (at \(500M\)). By contrast, the RN ratios in your tables remain essentially unchanged with time (for the entries shown they are identical across \(t=50M,100M,500M\)). This indicates that the Schwarzschild configuration experiences a dramatic amplification of the radial field component over time (especially close to the hole), whereas the RN configuration in these runs shows a near time-stationary radial-to-angular balance.
+
+
+\begin{table}[h!]
+	\centering
+	\caption[Comparison of radial and angular magnetic field components]{Comparison of radial and angular magnetic field components ($B^r$, $B^\theta$) and their ratios for Schwarzschild (S) and Reissner--Nordström (RN) spacetimes at $\theta=45^\circ$ and $t=50M$.}
+	\label{tab:magnetic_field_comparison_50M}
+	\begin{tabular}{c c c c c c c}
+		\hline
+		$r/M$ & $|B^r_S|$ & $|B^\theta_S|$ & $|B^r/B^\theta|_S$ & $|B^r_{RN}|$ & $|B^\theta_{RN}|$ & $|B^r/B^\theta|_{RN}$ \\
+		\hline
+		2.5 & 59.6432 & 6.4942 & 9.1841 & 101.8234 & 2.5686 & 39.6420 \\
+		3.0 & 42.0442 & 5.4525 & 7.7110 & 70.7107 & 2.3238 & 30.4285 \\
+		5.0 & 16.2310 & 3.3878 & 4.7910 & 25.4558 & 1.7688 & 14.3912 \\
+		10.0 & 5.0275 & 1.8855 & 2.6664 & 6.3640 & 1.2350 & 5.1532 \\
+		20.0 & 2.0059 & 1.1910 & 1.6843 & 1.5910 & 0.8678 & 1.8333 \\
+		30.0 & 1.3737 & 0.9856 & 1.3938 & 0.7071 & 0.7071 & 1.0000 \\
+		
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+	\centering
+	\caption[Comparison of radial and angular magnetic field components]{Comparison of radial and angular magnetic field components ($B^r$, $B^\theta$) and their ratios for Schwarzschild (S) and Reissner--Nordström (RN) spacetimes at $\theta=45^\circ$ and $t=100M$.}
+	\label{tab:magnetic_field_comparison_100M}
+	\begin{tabular}{c c c c c c c}
+		\hline
+		$r/M$ & $|B^r_S|$ & $|B^\theta_S|$ & $|B^r/B^\theta|_S$ & $|B^r_{RN}|$ & $|B^\theta_{RN}|$ & $|B^r/B^\theta|_{RN}$ \\
+		\hline
+		2.5 & 146.7025 & 10.1850 & 14.4038 & 101.8234 & 2.5686 & 39.6420 \\
+		3.0 & 102.6590 & 8.5200 & 12.0491 & 70.7107 & 2.3238 & 30.4285 \\
+		5.0 & 38.3203 & 5.2054 & 7.3616 & 25.4558 & 1.7688 & 14.3912 \\
+		10.0 & 10.7669 & 2.7592 & 3.9021 & 6.3640 & 1.2350 & 5.1532 \\
+		20.0 & 3.5751 & 1.5900 & 2.2485 & 1.5910 & 0.8678 & 1.8333 \\
+		30.0 & 2.1356 & 1.2289 & 1.7379 & 0.7071 & 0.7071 & 1.0000 \\
+		
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+	\centering
+	\caption[Comparison of radial and angular magnetic field components]{Comparison of radial and angular magnetic field components ($B^r$, $B^\theta$) and their ratios for Schwarzschild (S) and Reissner--Nordström (RN) spacetimes at $\theta=45^\circ$ and $t=500M$.}
+	\label{tab:magnetic_field_comparison_500M}
+	\begin{tabular}{c c c c c c c}
+		\hline
+		$r/M$ & $|B^r_S|$ & $|B^\theta_S|$ & $|B^r/B^\theta|_S$ & $|B^r_{RN}|$ & $|B^\theta_{RN}|$ & $|B^r/B^\theta|_{RN}$ \\
+		\hline
+		2.5 & 1229.8742 & 29.4899 & 41.7050 & 101.8234 & 2.5686 & 39.6420 \\
+		3.0 & 855.4095 & 24.5940 & 34.7812 & 70.7107 & 2.3238 & 30.4285 \\
+		5.0 & 310.2548 & 14.8116 & 20.9468 & 25.4558 & 1.7688 & 14.3912 \\
+		10.0 & 79.5424 & 7.4997 & 10.6061 & 6.3640 & 1.2350 & 5.1532 \\
+		20.0 & 21.3014 & 3.8810 & 5.4886 & 1.5910 & 0.8678 & 1.8333 \\
+		30.0 & 10.2978 & 2.6985 & 3.8162 & 0.7071 & 0.7071 & 1.0000 \\
+		
+		\hline
+	\end{tabular}
+\end{table}
+
+
+
+These expressions demonstrate that while both geometries exhibit field amplification due to gravitational compression, the presence of electric charge in the RN metric weakens the near-horizon enhancement of the angular and toroidal components, resulting in a more gradual field variation compared to the Schwarzschild case. The resulting profiles (Figures~\ref{fig:magnetic_field_comparison_times}) display that while both spacetimes exhibit the same  behavior at large time, the RN configuration shows a noticeable suppression of the polar component near the horizon. Consequently, the total field magnitude \(|B|\) decreases slightly more steeply toward smaller radii compared to the Schwarzschild case. This reflects the influence of the charge-induced gravitational weakening near the inner region, which effectively reduces the field compression.
+
+
+
+
+
+
+
+
+
+
+
+\begin{figure}[ht!]
+	\centering
+	\includegraphics[width=0.85\textwidth]{field_angular_dependence.png}
+	\caption[Angular dependence of the radial and polar components of the magnetic field]{Angular dependence of the radial and polar components of the magnetic field,
+		$B_{r}$ and $B_{\theta}$, evaluated at a radius of $r = 10M$. 
+		The plot shows how both components vary smoothly with polar angle $\theta$,
+		with $B_{r}$ transitioning from positive values near the pole to negative values toward the equator,
+		while $B_{\theta}$ shows a weaker, antisymmetric variation about the mid-plane. 
+		These profiles are representative of large-scale, axisymmetric magnetic field structures in
+		relativistic accretion flow configurations.}
+	\label{fig:Br_Btheta_angular_dependence}
+\end{figure}
+
+
+
+In the equatorial plane, $\cos\theta = 0$ and $\sin\theta = 1$, reducing the model to $B_r \approx 0$ and $B_\theta \propto 1/r$. Consequently, the Schwarzschild field follows a simple $|B| \propto 1/r$ dependence, while the RN field is modified by the correction factor $F(r)$, which accounts for the effect of spacetime charge. Since $F(r) < 1$ for $r < r_0$, the RN field experiences a systematic suppression relative to the Schwarzschild case near the horizon.
+
+
+% ---------------- Btotal plots ----------------
+\begin{figure}[htbp]
+	\centering
+	% First row
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{Section3/rn_field_outputs/Btotal_t5M.png}
+		\caption{$t = 5M$}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{Section3/rn_field_outputs/Btotal_t10M.png}
+		\caption{$t = 10M$}
+	\end{subfigure}
+	
+	% Second row
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{Section3/rn_field_outputs/Btotal_t50M.png}
+		\caption{$t = 50M$}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{Section3/rn_field_outputs/Btotal_t100M.png}
+		\caption{$t = 100M$}
+	\end{subfigure}
+	
+	% Third row
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{Section3/rn_field_outputs/Btotal_t150M.png}
+		\caption{$t = 150M$}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.45\textwidth}
+		\includegraphics[width=\textwidth]{Section3/rn_field_outputs/Btotal_t200M.png}
+		\caption{$t = 200M$}
+	\end{subfigure}
+	
+	\caption{Total magnetic field $|B|$ at different times.}
+	    \label{fig:field_magnitude_TT}
+\end{figure}
+
+
+
+
+
+Figure~\ref{fig:Br_Btheta_angular_dependence} illustrates the radial variation of the field components. The $\theta$-component dominates the overall magnetic strength, while the radial component is negligible at the equator. The RN case  consistently shows a smaller $|B_\theta|$ compared to the Schwarzschild case.
+
+Figure~\ref{fig:field_magnitude_TT} shows the total field magnitude 
+\[
+|B| = \sqrt{B_r^2 + B_\theta^2}
+\]
+as a function of radius. 
+The difference between the Schwarzschild and RN cases is again visible only in the inner region, 
+while at large radii the profiles overlap.
+The total field magnitude, shown in Figure~\ref{fig:field_magnitude_TT}, follows the same qualitative trend. The Schwarzschild case exhibits a monotonic $r^{-1}$ decline, whereas the RN field is reduced by a factor near the horizon for $q = 0.6$. At large distances ($r \gg r_g$), the two solutions asymptotically converge as the spacetime charge contribution becomes negligible. 
+
+The numerical values presented in Tables~\ref{tab:magnetic_field_comparison} show a clear and consistent increase in the total magnetic field strength with time for both the Reissner--Nordström (RN) and Schwarzschild (Schw) spacetimes. At all radii, the field grows steadily from early times ($t = 5M$) to late times ($t = 250M$), with the strongest amplification occurring in the innermost region at $r = 5\,r_{g}$. The growth rate decreases with radius, as the magnetic field at $r = 20\,r_{g}$ rises more slowly compared to the inner radii. This radial trend is clearly visible in both metrics, showing that the magnetic field becomes progressively weaker as one moves outward.
+
+A direct comparison between the RN and Schwarzschild columns shows that the Schwarzschild case consistently exhibits slightly stronger total magnetic field values at every radius and time step. Although the difference is not large, it remains systematic throughout the simulation. At all sampled radii, the Schwarzschild magnetic field exceeds the RN field by a small margin, and this pattern persists from the earliest to the latest times shown. Thus, from the tabulated data, the main observable features are the monotonic time evolution of the magnetic field and the consistently higher field strength in the Schwarzschild spacetime relative to the Reissner--Nordström case.
+
+
+
+
+
+\begin{table}[h]
+	\centering
+	\caption{Total Magnetic Field Strength Comparison: Reissner-Nordström (RN) vs Schwarzschild (Schw) at Different Radii and Times}
+	\label{tab:magnetic_field_comparison}
+	\begin{tabular}{ccccccc}
+		\hline
+		\multirow{2}{*}{Time [M]} & \multicolumn{2}{c}{Btot(r=5.0 r\_g) [G]} & \multicolumn{2}{c}{Btot(r=10.0 r\_g) [G]} & \multicolumn{2}{c}{Btot(r=20.0 r\_g) [G]} \\
+		\cline{2-7}
+		& RN & Schw & RN & Schw & RN & Schw \\
+		\hline
+		5 & 1.274$\times 10^{6}$ & 1.348$\times 10^{6}$ & 1.106$\times 10^{6}$ & 1.120$\times 10^{6}$ & 1.040$\times 10^{6}$ & 1.042$\times 10^{6}$ \\
+		10 & 1.573$\times 10^{6}$ & 1.720$\times 10^{6}$ & 1.216$\times 10^{6}$ & 1.243$\times 10^{6}$ & 1.080$\times 10^{6}$ & 1.085$\times 10^{6}$ \\
+		50 & 4.663$\times 10^{6}$ & 5.369$\times 10^{6}$ & 2.199$\times 10^{6}$ & 2.333$\times 10^{6}$ & 1.414$\times 10^{6}$ & 1.439$\times 10^{6}$ \\
+		100 & 9.776$\times 10^{6}$ & 11.115$\times 10^{6}$ & 3.653$\times 10^{6}$ & 3.913$\times 10^{6}$ & 1.865$\times 10^{6}$ & 1.914$\times 10^{6}$ \\
+		150 & 1.586$\times 10^{7}$ & 1.778$\times 10^{7}$ & 5.306$\times 10^{6}$ & 5.686$\times 10^{6}$ & 2.351$\times 10^{6}$ & 2.422$\times 10^{6}$ \\
+		200 & 2.270$\times 10^{7}$ & 2.516$\times 10^{7}$ & 7.124$\times 10^{6}$ & 7.618$\times 10^{6}$ & 2.866$\times 10^{6}$ & 2.961$\times 10^{6}$ \\
+		250 & 3.018$\times 10^{7}$ & 3.314$\times 10^{7}$ & 9.084$\times 10^{6}$ & 9.688$\times 10^{6}$ & 3.410$\times 10^{6}$ & 3.527$\times 10^{6}$ \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+
+
+
+
+
+
+
+
+
+
+\chapter{Conclusion and Future Works}
+\section{Conclusions}
+
+This thesis has systematically investigated the dynamics of magnetized radial infall in non-Minkowski spacetimes, with particular emphasis on the Schwarzschild and Reissner-Nordström geometries. The present study was devoted to a comparative numerical and analytical investigation of accretion flows around black holes under different gravitational geometries and boundary conditions. By reformulating the classic model of Bisnovatyi-Kogan \& Ruzmaikin (1976) within both pseudo-Newtonian and fully relativistic frameworks, we have established a comprehensive comparative framework that reveals how spacetime curvature and electromagnetic structure influence accretion dynamics and magnetic field configurations near compact objects. The primary objective was to understand how spacetime curvature, pseudo--relativistic corrections, and black hole charge influence the dynamics of inflowing plasma, magnetic field amplification, and equipartition properties near the gravitational radius.
+
+Moreover, In the Newtonian case, the free-fall velocity followed the classical \(v \propto r^{-1/2}\) dependence, serving as the baseline for comparison. The Paczy\'nski--Wiita potential effectively reproduced relativistic-like corrections to the gravitational field, showing faster inward acceleration and a divergence of coordinate velocity near the inner boundary, mimicking horizon effects within a Newtonian framework. The Schwarzschild spacetime yielded physically consistent general relativistic results, in which the proper infall velocity remained finite while the coordinate velocity diminished near the horizon due to time dilation. In contrast, the Reissner--Nordstr\"om geometry, incorporating the influence of charge, showed a distinct suppression in infall speed and magnetic field strength. The repulsive electrostatic term in the metric acted to reduce the gravitational pull, leading to longer infall times and lower equipartition magnetic fields near the event horizon.
+
+
+The findings of this research have significant implications for theoretical and observational astrophysics. The differences observed between the geometries suggest that physical models employing pseudo--Newtonian potentials must be used cautiously, especially when interpreting time-dependent or magnetic effects close to the event horizon. Moreover, the influence of charge in the Reissner--Nordstr\"om case, though largely theoretical, provides useful insight into how electromagnetic coupling could modify accretion dynamics, potentially affecting jet launching, variability timescales, and emission mechanisms in extreme astrophysical environments.
+
+Furthermore, Our analysis yields several fundamental insights. First, the comparison of radial free-fall trajectories demonstrates that coordinate-time measurements and velocity profiles are highly sensitive to the underlying spacetime geometry. The Paczyński-Wiita potential, while valuable for capturing certain orbital features, produces unphysical divergences in coordinate velocity near the horizon due to its Newtonian time coordinate. In contrast, the fully general relativistic treatment reveals that coordinate velocities approach zero at the horizon while proper velocities remain finite, highlighting the crucial distinction between local measurements and distant observations. The Reissner-Nordström geometry introduces additional complexity: increasing charge parameter $q$ reduces proper infall velocities due to electrostatic repulsion while simultaneously modifying coordinate velocities through the metric function $f(r)$, leading to non-trivial behavior near the horizon.
+
+Second, our derivation of equipartition magnetic fields reveals significant geometric dependencies. The pseudo-Newtonian potential predicts field enhancement near the horizon ($B_{\text{PW}}/B_{\text{Schw}} \rightarrow \infty$ as $r \rightarrow r_g^+$), reflecting its artificially strong gravitational acceleration. Conversely, the Reissner-Nordström spacetime exhibits systematic field suppression through the factor $(1 - \kappa x)^{1/4}$, with reductions up to $\sim 10\%$ for $q = 0.6r_g$ in the inner accretion region. These results emphasize that Newtonian estimates substantially underestimate magnetic field strengths in the strong-gravity regime, with important implications for jet launching and energy extraction processes.
+
+Third, the analysis of magnetic field geometry demonstrates that spacetime charge modifies field line topology even when horizon radii are identical. In Reissner-Nordström spacetime, angular field components are systematically suppressed relative to the Schwarzschild case, resulting in more radially dominated field configurations with enhanced $|B^r/B^\theta|$ ratios near the horizon. This field focusing effect, arising from the $Q^2/r^2$ term in the metric, represents a purely geometric consequence of electromagnetic charge on magnetohydrodynamic structures.
+
+The broader implications of this work are substantial. Our quantitative comparisons provide clear guidance for selecting appropriate gravitational potentials in accretion studies: while pseudo-Newtonian approaches offer computational simplicity, fully relativistic treatments are essential for accurate timing observations and horizon-scale physics. The demonstrated sensitivity of magnetic field configurations to spacetime geometry suggests that observed jet properties and polarization signatures may contain information about central object parameters, including possible electric charge. Furthermore, our results establish a foundation for interpreting numerical simulations of magnetized accretion and developing improved models of turbulent angular momentum transport. Future extensions of this work could incorporate full general relativistic magnetohydrodynamic (GRMHD) simulations to capture time-dependent turbulence, magnetic reconnection, and radiative feedback effects. The inclusion of rotation, viscosity, and radiative transfer would further enhance the realism of the models and allow for direct comparison with observed spectral and timing properties of accreting black holes. The framework developed here, combining analytical insights with numerical modeling, thus provides a strong foundation for more comprehensive studies of relativistic accretion and magnetized plasma dynamics in curved spacetime.
+
+
+Several promising directions for future research emerge from this work. The natural extension to Kerr spacetime would incorporate frame-dragging effects and explore how black hole spin modifies magnetized infall dynamics. More complex magnetic field geometries, including turbulent and helical configurations, would provide greater astrophysical realism. Time-dependent simulations could investigate the growth and saturation of magnetic fields during the accretion process, while the inclusion of radiative transfer would enable direct comparison with observational spectra. Finally, the coupling between charge-induced modifications and plasma instabilities represents a rich area for further investigation.
+
+In summary, this thesis has established a rigorous theoretical framework for understanding magnetized accretion in curved spacetimes. By bridging Newtonian, pseudo-Newtonian, and fully relativistic descriptions, we have quantified how gravity and electromagnetism cooperate to shape the dynamics and structure of accretion flows near compact objects. The results not only deepen our fundamental understanding of strong-field gravity but also provide practical tools for interpreting high-energy astrophysical phenomena across the observable universe. This thesis highlights the intricate interplay between gravity, magnetism, and boundary effects in accretion flows. It establishes clear physical contrasts between different spacetime geometries and underlines the moderating influence of charge on both infall dynamics and field amplification. The work not only strengthens our theoretical understanding of accretion physics but also lays the groundwork for future explorations connecting simulation results with astrophysical observations of black hole systems.
+
+
+\section{Further Work}
+
+The present study establishes a foundational comparative framework for magnetized radial infall in non-Minkowski spacetimes. Several promising directions naturally arise for extending this research:
+
+\begin{enumerate}
+	\item \textbf{Extension to Kerr spacetime} Incorporating black hole spin through the Kerr metric would enable investigation of frame-dragging effects on magnetized infall dynamics, magnetic flux threading, angular momentum transport, and possible energy extraction mechanisms.
+	
+	\item \textbf{Time-dependent GRMHD simulations} Fully time-dependent general relativistic magnetohydrodynamic simulations would capture turbulence, magnetic reconnection, and non-stationary accretion phenomena that are inaccessible to stationary analytical models.
+	
+	
+	\item \textbf{Observational applications} Applying the framework to specific astrophysical systems, such as active galactic nuclei, X-ray binaries, and tidal disruption events, would help bridge theoretical predictions with multi-wavelength and multi-messenger observations.
+	
+\end{enumerate}
+
+Together, these extensions would connect the current analytical results to more realistic astrophysical environments, thereby enhancing the predictive power and observational relevance of the model for accreting black holes.
+
+
+
+
+
+
+
+
+
+\begin{comment}
+
+
+
+
+
+	
+	\section{The Power of Synchrotron Radiation in Reissner--Nordström Spacetime}
+	
+	This section derives the total power emitted as magnetic bremsstrahlung (synchrotron) radiation by ultrarelativistic electrons in a spherically symmetric, quasi-steady accretion flow onto a charged, nonrotating compact object described by the Reissner--Nordström (RN) metric. The derivation follows the structure and approximations of Bisnovatyi-Kogan and Ruzmaikin (1974), adapted to the RN geometry. We assume a frozen-in magnetic field in approximate equipartition with the local kinetic energy of the flow, an ultrarelativistic electron distribution for which the averaged synchrotron loss formula applies, and a steady, spherically symmetric radial inflow with radial four-velocity taken from Section~2.
+	
+	\subsubsection{Assumptions and Notation}
+	\begin{itemize}
+		\item The spacetime is Reissner--Nordström with metric function \( f(r) = 1 - \frac{r_g}{r} + \frac{Q^2}{r^2} \), where \( r_g = \frac{2GM}{c^2} \).
+		\item The flow is stationary and spherically symmetric, with a constant rest-mass accretion rate \( \dot{M} \).
+		\item The radial four-velocity magnitude (including reduction factor) is \( |u^r| = \varepsilon \sqrt{\frac{r_g}{r} - \frac{Q^2}{r^2}} = \varepsilon \sqrt{x (1 - \epsilon x)} \), where \( x \equiv \frac{r_g}{r} \) and \( \epsilon \equiv \frac{Q^2}{r_g^2} \).
+		\item Equipartition between magnetic and kinetic energy densities is assumed in the physical (orthonormal) frame: \( \frac{\mathcal{B}_r^2}{8\pi} \sim \frac{1}{2} \rho c^2 (u^r)^2 \), consistent with the convention \( \frac{\mathcal{B}_r^2}{4\pi} \simeq \rho c^2 (u^r)^2 \) from earlier sections.
+		\item The local emissivity (power per unit mass in the fluid rest frame) for ultrarelativistic electrons is
+		\[
+		e_0(r) = C_{\rm rel} \mathcal{B}^2(r) T^2(r),
+		\]
+		where \( C_{\rm rel} \) is the numerical constant from the averaged synchrotron formula (see Eq.~(24) in the reference) and \( T(r) \) is the local electron temperature (in energy units, e.g., \( k_B T \)). This form captures the quadratic dependence on both \( \mathcal{B} \) and the typical electron energy.
+	\end{itemize}
+	
+	\subsubsection{Local Proper Emissivity and Observed Power Element}
+	The proper (comoving) emissivity per unit proper volume is
+	\[
+	p_{\rm loc}(r) = \rho(r) e_0(r) = \rho(r) C_{\rm rel} \mathcal{B}^2(r) T^2(r).
+	\]
+	To compute the power observed at infinity, we account for gravitational redshift/time dilation and the proper spatial volume element. For a static, spherically symmetric metric, the redshift factor for energies and rates is \( \sqrt{f(r)} \). The proper spatial volume on a \( t = \text{const} \) slice is \( dV_{\rm prop} = \frac{r^2}{\sqrt{f(r)}} d\Omega dr \). Combining these, the power arriving at infinity from a proper volume element is
+	\[
+	dL_\infty(r) = p_{\rm loc}(r) \times [\text{energy redshift} \times \text{rate redshift}] \times dV_{\rm prop} \approx p_{\rm loc}(r) f(r) \frac{r^2}{\sqrt{f(r)}} d\Omega dr = p_{\rm loc}(r) \sqrt{f(r)} r^2 d\Omega dr.
+	\]
+	Integrating over solid angle yields the shell contribution
+	\begin{equation}
+	dL_{\infty, \text{shell}}(r) = 4\pi r^2 \sqrt{f(r)} p_{\rm loc}(r) dr.
+	\label{eq:dLshell}
+	\end{equation}
+	Note that this approximation neglects photon bending and detailed transfer effects; such corrections can be included multiplicatively as in the reference, but the redshift and proper-volume factors capture the dominant RN dependence.
+	
+	\subsubsection{Continuity, Equipartition \( \mathcal{B}(r) \), and Algebraic Simplification}
+	The continuity equation gives
+	\[
+	\dot{M} = -4\pi r^2 \rho(r) u^r \quad \Rightarrow \quad \rho(r) = \frac{\dot{M}}{4\pi r^2 |u^r|}.
+	\]
+	From the equipartition estimate (derived in Section~2), the physical radial field amplitude is
+	\begin{equation}
+	\mathcal{B}_r^2(r) = c^2 \varepsilon \dot{M} \frac{r_g^{1/2}}{r^{5/2}} \sqrt{1 - \epsilon x},
+	\label{eq:Br_RN}
+	\end{equation}
+	or equivalently,
+	\[
+	\mathcal{B}_r(r) = \left( c^2 \varepsilon \dot{M} \right)^{1/2} \frac{r_g^{1/4}}{r^{5/4}} (1 - \epsilon x)^{1/4}.
+	\]
+	Substituting \( \rho(r) \) and \( \mathcal{B}_r^2(r) \) into the local emissivity expression, we obtain
+	\begin{equation}
+	p_{\rm loc}(r) = \rho(r) C_{\rm rel} \mathcal{B}_r^2(r) T^2(r) = C_{\rm rel} c^2 \varepsilon \dot{M} \frac{\dot{M}}{4\pi r^2 |u^r|} \frac{r_g^{1/2}}{r^{5/2}} \sqrt{1 - \epsilon x} T^2(r).
+	\label{eq:ploc_subst}
+	\end{equation}
+	Inserting this into the shell luminosity \eqref{eq:dLshell} and simplifying, we use \( |u^r| = \varepsilon r_g^{1/2} r^{-1/2} \sqrt{1 - \epsilon x} \):
+	\begin{align}
+	dL_{\infty, \text{shell}}(r) &= 4\pi r^2 \sqrt{f(r)} p_{\rm loc}(r) dr \notag \\
+	&= 4\pi r^2 \sqrt{f(r)} \left[ C_{\rm rel} c^2 \varepsilon \dot{M} \frac{\dot{M}}{4\pi r^2 |u^r|} \frac{r_g^{1/2}}{r^{5/2}} \sqrt{1 - \epsilon x} T^2(r) \right] dr \notag \\
+	&= C_{\rm rel} c^2 \varepsilon \dot{M}^2 \sqrt{f(r)} \frac{r_g^{1/2}}{r^{5/2}} \frac{\sqrt{1 - \epsilon x}}{|u^r|} T^2(r) dr.
+	\label{eq:dLintermediate}
+	\end{align}
+	Substituting \( |u^r| \), the \( \varepsilon \) and \( \sqrt{1 - \epsilon x} \) factors cancel, yielding
+	\begin{equation}
+	dL_{\infty, \text{shell}}(r) = C_{\rm rel} c^2 \dot{M}^2 \frac{\sqrt{f(r)}}{r^2} T^2(r) dr.
+	\label{eq:dL_simple}
+	\end{equation}
+	This simplification mirrors the Schwarzschild case: the explicit dependence on the local reduction factor \( \varepsilon \) and the RN velocity/field term \( (1 - \epsilon x) \) cancels, leaving RN dependence only through \( \sqrt{f(r)} \) and implicitly through the temperature profile \( T(r) \).
+	
+	\subsubsection{Total Observed Synchrotron Power and RN Integral Expression}
+	Integrating the shell contribution from an inner cutoff \( r_{\rm in} \) (chosen to avoid trapped photon regions or the horizon) to an outer radius \( r_{\rm out} \) gives the total synchrotron luminosity observed at infinity:
+	\begin{equation}
+	\boxed{L_{\rm syn, \infty}^{(\rm RN)} = C_{\rm rel} c^2 \dot{M}^2 \int_{r_{\rm in}}^{r_{\rm out}} \frac{\sqrt{f(r)}}{r^2} T^2(r) dr}
+	\label{eq:L_RN}
+	\end{equation}
+	This is the RN analogue of the standard Schwarzschild integral (cf.\ the reference). The constant \( C_{\rm rel} \) is taken from the relativistic synchrotron loss formula (Eq.~(24) in the reference), and \( T(r) \) is computed from the local heating/cooling balance (analogous to Eqs.~(28)--(31) in the reference).
+	
+	\subsubsection{Weak-Field (Newtonian) Reduction}
+	In the far-field limit \( x = \frac{r_g}{r} \ll 1 \), we expand \( \sqrt{f(r)} \simeq 1 - \frac{1}{2}x + \mathcal{O}(x^2, \epsilon x^2) \), so the RN expression reduces to
+	\begin{equation}
+	L_{\rm syn, \infty}^{(\rm RN)} \simeq C_{\rm rel} c^2 \dot{M}^2 \int_{r_{\rm in}}^{r_{\rm out}} \frac{T^2(r)}{r^2} dr + \mathcal{O}(x, \epsilon x),
+	\end{equation}
+	recovering the Schwarzschild/Newtonian integrand at leading order. Thus, the numerical estimates and scalings from the reference remain valid to lowest order, with RN corrections entering as small multiplicative factors controlled by \( x \) and \( \epsilon \).
+	
+	\subsubsection{Discussion and Practical Remarks for Thesis Presentation}
+	\begin{itemize}
+		\item The algebraic cancellation in \eqref{eq:dL_simple} simplifies the RN generalization: the primary RN dependence arises from the gravitational redshift factor \( \sqrt{f(r)} \) and modifications to the temperature profile \( T(r) \) near the black hole.
+		\item The inner integration limit \( r_{\rm in} \) must be chosen carefully in RN, lying outside the outer (event) horizon or where photons are effectively trapped. For extreme charge, the horizon structure changes, affecting the choice of \( r_{\rm in} \).
+		\item Photon bending, relativistic beaming, and transfer effects are treated approximately here. For higher accuracy, include the geometric transfer function (angle-dependent photon escape probability) from the reference, adjusted for RN metric potentials.
+		\item For numerical evaluation, compute the temperature profile as in the reference, replacing Schwarzschild metric functions with RN counterparts to capture numerical corrections to \( L_{\rm syn, \infty} \).
+	\end{itemize}
+	
+
+content...
+\end{comment}
+% -------------------- END LaTeX block --------------------
+
+
+
+% Bibliography (BibTeX)
+\bibliographystyle{apacite} % numeric, unsorted bibliography style compatible with natbib
+\bibliography{refs}
+
+% Bibliography (BibTeX)
+%\bibliographystyle{unsrt}
+%\bibliography{refs}
+\end{document}
